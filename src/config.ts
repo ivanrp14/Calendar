@@ -16,7 +16,7 @@ export const TEXTS = {
   title: 'Nuestro Adviento',
   /** Mensaje de bienvenida mientras las casillas siguen bloqueadas (antes del 1 de diciembre). */
   welcomeMessage:
-    'Veinticuatro sobres, uno para cada día hasta Navidad. El primero se abre el 1 de diciembre; cada uno que abras encenderá una luz sobre el canal.',
+    'Una Navidad en París, veinticuatro sobres y todos esos momentos que son tan nuestros. El primero se abre el 1 de diciembre.',
   /** Mensaje mientras el calendario está en curso. */
   duringMessage:
     'Abre el sobre de hoy o vuelve a cualquiera de los anteriores. Sin prisas y sin orden: cada uno enciende una luz.',

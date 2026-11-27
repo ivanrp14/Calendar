@@ -133,5 +133,9 @@ export const laterDays: CalendarDay[] = [
     number: 24, title: 'Nuestro árbol de Navidad', allowReveal: false, ornament: 'heart',
     instructions: 'Es Nochebuena. Bajo el árbol hay regalos para ti. Coge uno y ábrelo para descubrir su mensaje.',
     puzzle: christmasTreePuzzle,
+    reward: {
+      title: christmasTreePuzzle.trip.title,
+      description: christmasTreePuzzle.trip.message.join(' '),
+    },
   },
 ];

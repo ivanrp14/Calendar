@@ -2,14 +2,13 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CalendarGrid } from './components/CalendarGrid';
 import { DayView } from './components/DayView';
 import { HeartIcon } from './components/Decorations';
-import { defaultOrnament } from './components/Ornament';
-import { Showcase } from './components/Showcase';
+import { Rewards } from './components/Rewards';
 import { DAY_COUNT, TEXTS } from './config';
 import { completeDay, markHint } from './lib/progress';
 import { isPlayable } from './lib/puzzles';
 import { loadProgress, mergeProgress, parseProgress, saveProgress } from './lib/storage';
-import { Gallery, Polaroid } from './components/Photos';
-import type { CalendarDay, CalendarStatus, OrnamentId, Photo, Progress, SolveMethod } from './types';
+import { Gallery, Lightbox, Polaroid } from './components/Photos';
+import type { CalendarDay, CalendarStatus, Photo, Progress, SolveMethod } from './types';
 
 interface Props {
   days: CalendarDay[];
@@ -19,7 +18,6 @@ interface Props {
   cloudSync?: boolean;
   /** Fotos del cordel de la portada. */
   photos?: Photo[];
-  coverPhoto?: Photo;
 }
 
 const MESSAGES: Record<CalendarStatus['phase'], string> = {
@@ -28,15 +26,26 @@ const MESSAGES: Record<CalendarStatus['phase'], string> = {
   after: TEXTS.afterMessage,
 };
 
-export function Game({ days, status, storageKey, isDemo = false, cloudSync = false, photos = [], coverPhoto }: Props) {
+export function Game({ days, status, storageKey, isDemo = false, cloudSync = false, photos = [] }: Props) {
   const [progress, setProgress] = useState<Progress>(() => loadProgress(storageKey));
   const progressRef = useRef(progress);
   const [selected, setSelected] = useState<number | null>(null);
+  const [showRewards, setShowRewards] = useState(() => window.location.hash === '#premios');
+  const [featuredPhoto, setFeaturedPhoto] = useState<number | null>(null);
   const [saveFailed, setSaveFailed] = useState(false);
   const [sync, setSync] = useState<'pending' | 'saved' | 'offline'>('pending');
   const [syncAttempt, requestSync] = useState(0);
   const calendarRef = useRef<HTMLElement>(null);
   const lastOpened = useRef<number | null>(null);
+
+  useEffect(() => {
+    const onNavigate = () => {
+      setShowRewards(window.location.hash === '#premios');
+      setSelected(null);
+    };
+    window.addEventListener('hashchange', onNavigate);
+    return () => window.removeEventListener('hashchange', onNavigate);
+  }, []);
 
   useEffect(() => {
     if (selected === null && lastOpened.current !== null) {
@@ -96,19 +105,17 @@ export function Game({ days, status, storageKey, isDemo = false, cloudSync = fal
     commitProgress(fn(progressRef.current));
   };
 
-  const ornaments = useMemo(() => {
-    const map = new Map<number, OrnamentId>();
-    for (const d of days) {
-      if (progress.completed[d.number] && isPlayable(d)) map.set(d.number, d.ornament ?? defaultOrnament(d.number));
-    }
-    return map;
-  }, [days, progress]);
+  const lights = useMemo(() => days.filter((d) => progress.completed[d.number] && isPlayable(d)).length, [days, progress]);
 
   const day = selected === null ? undefined : days.find((d) => d.number === selected);
 
   return (
     <main className="app">
-      {day ? (
+      <nav className="christmas-nav" aria-label="Navegación del calendario">
+        <a href="#calendario" aria-current={!showRewards && !day ? 'page' : undefined} onClick={() => setSelected(null)}>Calendario</a>
+        <a href="#premios" aria-current={showRewards ? 'page' : undefined}>Colección de premios</a>
+      </nav>
+      {showRewards ? <Rewards days={days} progress={progress} /> : day ? (
         <DayView
           day={day}
           status={status}
@@ -124,26 +131,31 @@ export function Game({ days, status, storageKey, isDemo = false, cloudSync = fal
         />
       ) : (
         <>
-          <div className="album-cover">
+          <div id="calendario" className="album-cover">
             <header className="hero">
               <p className="eyebrow">{TEXTS.eyebrow}</p>
               <h1>{TEXTS.title}</h1>
               <p className="message">{MESSAGES[status.phase]}</p>
               <p className="counter">
                 <HeartIcon className="counter-heart" />
-                {ornaments.size} de {DAY_COUNT} luces encendidas
+                {lights} de {DAY_COUNT} luces encendidas
               </p>
             </header>
-            <div className="album-scene">
-              <Showcase ornaments={ornaments} />
-              {coverPhoto && <div className="album-photo"><Polaroid photo={coverPhoto} /></div>}
+            {photos.length > 0 && <div className="cover-photos">
+              {photos.slice(0, 3).map((photo, index) => (
+                <Polaroid key={photo.src} photo={photo} onOpen={() => setFeaturedPhoto(index)} />
+              ))}
+            </div>}
+            <div className="paris-lights" aria-hidden="true">
+              {Array.from({ length: DAY_COUNT }, (_, index) => <span key={index} className={index < lights ? 'is-lit' : undefined} />)}
             </div>
           </div>
           <section className="album-calendar" aria-labelledby="calendar-title" ref={calendarRef}>
             <h2 id="calendar-title">Los sobres</h2>
             <CalendarGrid days={days} status={status} progress={progress} onOpen={setSelected} />
           </section>
-          <Gallery photos={photos} title={TEXTS.galleryTitle} />
+          <div className="home-memories"><Gallery photos={photos} title={TEXTS.galleryTitle} /></div>
+          {featuredPhoto !== null && <Lightbox photos={photos} index={featuredPhoto} onChange={setFeaturedPhoto} onClose={() => setFeaturedPhoto(null)} />}
         </>
       )}
       {cloudSync && sync === 'offline' && (

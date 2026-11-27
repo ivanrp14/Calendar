@@ -3,6 +3,7 @@ import type { CalendarDay } from '../types';
 import { photos } from './photos';
 import { laterDays } from './laterDays';
 import toothbrushArt from '../assets/illustrations/cepillo-fondo.png';
+import kinderBueno from '../assets/illustrations/kinder-bueno-white.png';
 
 /**
  * ============================================================
@@ -25,6 +26,11 @@ export const days: CalendarDay[] = [
     instructions: 'El cepillo ha acabado en el techo. Construye un recorrido para que caiga dentro del vaso.',
     allowReveal: false,
     ornament: 'heart',
+    reward: {
+      title: 'Kinder Bueno White',
+      description: 'Un Kinder Bueno White para celebrar tu primer puzle resuelto.',
+      image: kinderBueno,
+    },
     puzzle: {
       type: 'toothbrush',
       illustration: toothbrushArt,

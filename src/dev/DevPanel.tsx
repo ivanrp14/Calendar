@@ -5,6 +5,7 @@ interface Props {
   settings: DevSettings;
   onChange: (next: DevSettings) => void;
   onResetProgress: () => void;
+  onExit: (() => void) | undefined;
 }
 
 const PRESETS: [string, string][] = [
@@ -15,10 +16,9 @@ const PRESETS: [string, string][] = [
   ['25 dic', '2026-12-25'],
 ];
 
-/** Panel solo de desarrollo: se renderiza únicamente cuando `import.meta.env.DEV` es true. */
-export function DevPanel({ settings, onChange, onResetProgress }: Props) {
+export function DevPanel({ settings, onChange, onResetProgress, onExit }: Props) {
   return (
-    <details className="dev-panel">
+    <details className="dev-panel" open={onExit ? true : undefined}>
       <summary>Panel de desarrollo</summary>
       <label className="dev-row">
         <input
@@ -53,8 +53,9 @@ export function DevPanel({ settings, onChange, onResetProgress }: Props) {
         Reiniciar progreso
       </button>
       <p className="dev-hint">
-        Borra el progreso guardado (real y demo) y vuelve a la portada sin casillas resueltas.
+        {onExit ? 'El modo de prueba guarda el progreso por separado en este navegador.' : 'Borra el progreso guardado (real y demo) y vuelve a la portada sin casillas resueltas.'}
       </p>
+      {onExit && <button type="button" className="dev-reset" onClick={onExit}>Salir del modo de prueba</button>}
     </details>
   );
 }

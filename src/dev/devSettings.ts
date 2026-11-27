@@ -1,6 +1,6 @@
 import { STORAGE_PREFIX } from '../config';
 
-/** Ajustes SOLO de desarrollo (se usan únicamente si `import.meta.env.DEV`). */
+/** Ajustes del panel de desarrollo. */
 export interface DevSettings {
   demo: boolean;
   /** 'YYYY-MM-DD' interpretado como día de calendario en Madrid; null = fecha real */

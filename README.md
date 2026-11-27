@@ -25,7 +25,7 @@ On Windows, use `npm.cmd` and `npx.cmd` if PowerShell blocks the corresponding s
 
 ## Test the calendar before December
 
-Run `npm run dev` and open the development panel at the bottom of the page. Set a simulated date to open envelopes early, or enable the sample puzzles for days 1, 3, and 24. The demo has its own saved progress and can be reset from the panel. The panel and sample puzzles are available only in development.
+Run `npm run dev` and open the development panel at the bottom of the page. Set a simulated date to open envelopes early, or enable the sample puzzles for days 1, 3, and 24. In production, sign in and press **Alt + Shift + D** (**Option + Shift + D** on Mac) to open a test session. Test progress stays separate in the current browser and does not sync to D1. Press the shortcut again or select **Salir del modo de prueba** to return to the regular calendar.
 
 ## Edit the puzzles and photos
 

@@ -1,9 +1,8 @@
 import type { CalendarDay } from '../types';
 
 /**
- * EJEMPLOS FICTICIOS SOLO PARA DESARROLLO. No contienen nada real.
- * Solo se usan desde el panel de desarrollo (`npm run dev`); la web de producción
- * nunca los carga. Ningún ejemplo tiene premio, a propósito.
+ * Ejemplos ficticios que se activan desde el panel de desarrollo.
+ * Ningún ejemplo tiene premio, a propósito.
  * Mecánicas: día 1 = elegir, día 3 = ordenar, día 24 = emparejar.
  */
 export const demoDays: CalendarDay[] = [

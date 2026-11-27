@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { CALENDAR_YEAR } from '../config';
 import { HeartBurst } from './Decorations';
 import { Gallery, Polaroid } from './Photos';
+import { RewardDetails } from './Rewards';
 import { hasReward, describeSolution, isPlayable } from '../lib/puzzles';
 import { isDayOpen } from '../lib/dates';
 import type { CalendarDay, CalendarStatus, SolveMethod } from '../types';
@@ -145,8 +146,7 @@ export function DayView({ day, status, completed, hinted, isDemo, onComplete, on
                 {hasReward(day) && day.reward && (
                   <div className="block reward">
                     <h3>Tu premio</h3>
-                    <p className="reward-title">{day.reward.title}</p>
-                    <p>{day.reward.description}</p>
+                    <RewardDetails reward={day.reward} />
                   </div>
                 )}
               </>

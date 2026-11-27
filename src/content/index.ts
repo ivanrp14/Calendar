@@ -9,12 +9,8 @@ export function mergeDays(base: CalendarDay[], overrides: CalendarDay[]): Calend
   return base.map((d) => byNumber.get(d.number) ?? d);
 }
 
-/**
- * Casillas que usa la app. La demo solo existe en desarrollo: en producción
- * `import.meta.env.DEV` vale `false` y el archivo de demo ni se empaqueta.
- */
 export function getDays(useDemo: boolean): CalendarDay[] {
-  const all = import.meta.env.DEV && useDemo ? mergeDays(realDays, demoDays) : realDays;
+  const all = useDemo ? mergeDays(realDays, demoDays) : realDays;
   if (import.meta.env.DEV) {
     for (const d of all) {
       if (d.puzzle && !isPlayable(d)) {

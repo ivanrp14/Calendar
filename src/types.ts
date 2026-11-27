@@ -253,6 +253,7 @@ export type Puzzle = ChoosePuzzle | OrderPuzzle | MatchPuzzle | WordSearchPuzzle
 export interface Reward {
   title: string;
   description: string;
+  image?: string;
 }
 
 /** Foto local (importada desde src/assets/photos). */

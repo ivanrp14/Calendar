@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { TEXTS } from './config';
@@ -202,6 +202,21 @@ describe('interfaz', () => {
     expect(screen.getByText('Premio de prueba')).toBeTruthy();
   });
 
+  it('muestra el premio del primer día en la colección cuando se carga el progreso guardado', async () => {
+    const user = userEvent.setup();
+    window.localStorage.setItem(PROGRESS_KEY, JSON.stringify({ completed: { 1: 'solved' }, hinted: [] }));
+    render(<Game days={days} status={day24} storageKey={PROGRESS_KEY} />);
+    try {
+      await user.click(screen.getByRole('link', { name: 'Colección de premios' }));
+      expect(await screen.findByText('Kinder Bueno White')).toBeTruthy();
+      expect(screen.getByText('1 de 24 regalos desbloqueados')).toBeTruthy();
+      expect(screen.getAllByText('Regalo cerrado')).toHaveLength(23);
+      expect(screen.queryByText('¡Nos vamos de viaje!')).toBeNull();
+    } finally {
+      window.history.replaceState(null, '', window.location.pathname);
+    }
+  });
+
   it('día 2: muestra el mensaje cifrado y acepta una respuesta aproximada', async () => {
     const user = userEvent.setup();
     render(<Game days={days} status={day24} storageKey={PROGRESS_KEY} />);
@@ -284,7 +299,7 @@ describe('interfaz', () => {
       { src: '/b.jpg', alt: 'Foto B', caption: 'Texto B' },
     ];
     render(<Game days={days} status={{ phase: 'before' }} storageKey={PROGRESS_KEY} photos={photos} />);
-    await user.click(screen.getByRole('button', { name: 'Ampliar foto: Foto A' }));
+    await user.click(within(screen.getByRole('region', { name: TEXTS.galleryTitle })).getByRole('button', { name: 'Ampliar foto: Foto A' }));
     expect(screen.getByRole('dialog')).toBeTruthy();
     expect(screen.getByAltText('Foto A')).toBeTruthy();
     await user.click(screen.getByRole('button', { name: 'Foto siguiente' }));

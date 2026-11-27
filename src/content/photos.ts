@@ -1,4 +1,5 @@
 import type { Photo } from '../types';
+import { venicePuzzle } from './venice';
 import atardecer from '../assets/photos/atardecer.jpg';
 import besoMirador from '../assets/photos/beso-mirador.jpg';
 import espejo from '../assets/photos/espejo.jpg';
@@ -53,13 +54,23 @@ export const photos = {
  * y úsala como `photo` en days.ts.
  */
 export const galleryPhotos: Photo[] = [
+  photos.atardecer,
+  photos.besoMirador,
+  photos.espejo,
   photos.infancia,
   photos.venecia,
-  photos.espejo,
-  photos.besoMirador,
-  photos.atardecer,
   photos.tarta,
   photos.miradorMorritos,
   photos.mirador,
   photos.gato,
+  photos.abrazo,
+  photos.barca,
+  photos.guino,
+  photos.noche,
+  photos.arboles,
+  photos.coche,
+  photos.flores,
+  photos.postre,
+  photos.pasta,
+  ...venicePuzzle.memories.map(({ photo }) => photo),
 ];
