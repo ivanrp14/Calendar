@@ -45,6 +45,10 @@ export const days: CalendarDay[] = [
       'Busca cada letra del mensaje en el diccionario y sustitúyela por la letra de al lado.',
     allowReveal: false,
     ornament: 'bell',
+    reward: {
+      title: 'Un ramo de flores',
+      description: 'Un ramo para ti, como en nuestra primera conversación.',
+    },
     puzzle: {
       type: 'cipher',
       prompt: 'Descifra el mensaje y responde a la pregunta:',

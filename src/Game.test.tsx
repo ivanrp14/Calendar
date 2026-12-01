@@ -225,7 +225,7 @@ describe('interfaz', () => {
     await user.type(screen.getByRole('textbox'), 'QUIERES SER MI NOVIA');
     await user.click(screen.getByRole('button', { name: 'Comprobar' }));
     expect(screen.getByText('¡Resuelto!')).toBeTruthy();
-    expect(screen.queryByText('Tu premio')).toBeNull();
+    expect(screen.getByText('Un ramo de flores')).toBeTruthy();
     expect(JSON.parse(window.localStorage.getItem(PROGRESS_KEY) ?? '{}').completed).toEqual({ 2: 'solved' });
   });
 
