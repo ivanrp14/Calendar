@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { TEXTS } from './config';
@@ -226,28 +226,79 @@ describe('interfaz', () => {
     await user.click(screen.getByRole('button', { name: 'Comprobar' }));
     expect(screen.getByText('¡Resuelto!')).toBeTruthy();
     expect(screen.getByText('Un ramo de flores')).toBeTruthy();
+    expect(screen.getByText('💐')).toBeTruthy();
     expect(JSON.parse(window.localStorage.getItem(PROGRESS_KEY) ?? '{}').completed).toEqual({ 2: 'solved' });
   });
 
-  it('día 3: el árbol marca los errores y se completa al corregirlos', async () => {
+  it('día 3: permite un solo repostaje y entrega la carta al llegar tras las siete paradas', async () => {
     const user = userEvent.setup();
-    render(<Game days={days} status={day24} storageKey={PROGRESS_KEY} />);
-    await user.click(screen.getByRole('button', { name: /^Casilla 3,/ }));
-    const puzzle = days[2]?.puzzle;
-    if (puzzle?.type !== 'tree') throw new Error('día 3 debería ser un árbol');
-    for (const node of puzzle.nodes) {
-      const input = document.querySelector(`[data-node-id="${node.id}"]`) as HTMLInputElement;
-      await user.type(input, node.id === 'hermano' ? 'Marc' : (node.answers[0] as string));
+    vi.stubGlobal('matchMedia', () => ({ matches: true }));
+    try {
+      render(<Game days={days} status={day24} storageKey={PROGRESS_KEY} />);
+      await user.click(screen.getByRole('button', { name: /^Casilla 3,/ }));
+      const mapControls = within(screen.getByRole('group', { name: 'Mapa del viaje' }));
+      expect(screen.queryByRole('button', { name: 'Abrir carta' })).toBeNull();
+
+      // El atajo gasta menos, pero deja paradas sin visitar.
+      await user.click(mapControls.getByRole('button', { name: /^Ir a Bolonia/ }));
+      await user.click(mapControls.getByRole('button', { name: /^Ir a Mirador alpino/ }));
+      await user.click(mapControls.getByRole('button', { name: 'Repostar' }));
+      await user.click(mapControls.getByRole('button', { name: /^Ir a Liubliana/ }));
+      expect(screen.queryByRole('button', { name: 'Repostar' })).toBeNull();
+      await user.click(mapControls.getByRole('button', { name: /^Ir a Pula/ }));
+      expect(screen.getByRole('status').textContent).toContain('visitar las seis paradas anteriores');
+
+      await user.click(screen.getByRole('button', { name: 'Reiniciar ruta' }));
+      await user.click(mapControls.getByRole('button', { name: /^Ir a Verona/ }));
+      await user.click(mapControls.getByRole('button', { name: 'Repostar' }));
+      await user.click(mapControls.getByRole('button', { name: /^Ir a Bolonia/ }));
+      await user.click(mapControls.getByRole('button', { name: /^Ir a Mirador alpino/ }));
+      await user.click(mapControls.getByRole('button', { name: /^Ir a Liubliana/ }));
+      await user.click(mapControls.getByRole('button', { name: /^Ir a Paso costero/ }));
+      expect(screen.getByRole('status').textContent).toContain('Te quedan 1 L');
+
+      await user.click(screen.getByRole('button', { name: 'Reiniciar ruta' }));
+      await user.click(mapControls.getByRole('button', { name: /^Ir a Verona/ }));
+      await user.click(mapControls.getByRole('button', { name: /^Ir a Bolonia/ }));
+      await user.click(mapControls.getByRole('button', { name: /^Ir a Mirador alpino/ }));
+      expect(screen.getByText('0 / 10 L')).toBeTruthy();
+      await user.click(mapControls.getByRole('button', { name: 'Repostar' }));
+      await user.click(mapControls.getByRole('button', { name: /^Ir a Liubliana/ }));
+      await user.click(mapControls.getByRole('button', { name: /^Ir a Paso costero/ }));
+      await user.click(mapControls.getByRole('button', { name: /^Ir a Pula/ }));
+      expect(screen.getByRole('button', { name: 'Abrir carta' })).toBeTruthy();
+      expect(screen.queryByRole('dialog')).toBeNull();
+    } finally {
+      vi.unstubAllGlobals();
     }
-    await user.click(screen.getByRole('button', { name: 'Comprobar' }));
-    expect(screen.getByText(/14 de 15 correctos/)).toBeTruthy();
-    expect(screen.queryByText('¡Resuelto!')).toBeNull();
-    const hermano = document.querySelector('[data-node-id="hermano"]') as HTMLInputElement;
-    await user.clear(hermano);
-    await user.type(hermano, 'mark');
-    await user.click(screen.getByRole('button', { name: 'Comprobar' }));
-    expect(screen.getByText('¡Resuelto!')).toBeTruthy();
   });
+
+
+  it('día 5: marca palabras en varios sentidos y desbloquea el premio del refugio', async () => {
+    const user = userEvent.setup();
+    const { container } = render(<Game days={days} status={day24} storageKey={PROGRESS_KEY} />);
+    await user.click(screen.getByRole('button', { name: /^Casilla 5,/ }));
+    expect(screen.queryByText('DESCOMER')).toBeNull();
+    expect(screen.getByText('Palabras encontradas: 0 de 7 · Quedan: 7')).toBeTruthy();
+    const paths = [
+      [2, 1, 12, 11], [3, 3, 10, 10], [7, 2, 0, 9], [4, 11, 11, 4],
+      [5, 12, 5, 6], [6, 2, 1, 2], [9, 5, 13, 5],
+    ];
+    for (const [index, [fromRow, fromColumn, toRow, toColumn]] of paths.entries()) {
+      const first = container.querySelector(`.word-cell[data-row="${fromRow}"][data-column="${fromColumn}"]`)!;
+      const last = container.querySelector(`.word-cell[data-row="${toRow}"][data-column="${toColumn}"]`)!;
+      fireEvent.pointerDown(first, { pointerId: 1 });
+      fireEvent.pointerUp(last, { pointerId: 1 });
+      if (index === 0) {
+        expect(screen.getByText('PAULIKUSKIS')).toBeTruthy();
+        expect(first.classList.contains('is-found')).toBe(true);
+        expect(screen.getByText('Palabras encontradas: 1 de 7 · Quedan: 6')).toBeTruthy();
+      }
+    }
+    expect(screen.getByText('Un día en el refugio de perros')).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Revelar la solución' })).toBeNull();
+  });
+
 
   it('el incidente del cepillo no muestra pista ni solución', async () => {
     const user = userEvent.setup();

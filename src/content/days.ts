@@ -47,6 +47,7 @@ export const days: CalendarDay[] = [
     ornament: 'bell',
     reward: {
       title: 'Un ramo de flores',
+      icon: '💐',
       description: 'Un ramo para ti, como en nuestra primera conversación.',
     },
     puzzle: {
@@ -58,52 +59,44 @@ export const days: CalendarDay[] = [
     },
   },
 
-  // ── Día 3 · Árbol genealógico (vertical: generation = fila) ─────
+  // ── Día 3 · Ruta en coche ─────
   {
     number: 3,
-    title: 'Mi árbol genealógico',
-    instructions:
-      'Rellena los nombres de mi familia, desde mis abuelos hasta mis hermanos y primos. Las tildes son opcionales.',
-    hint: 'Empieza por mí, mi hermano y mis padres, y sube o baja desde ahí.',
-    ornament: 'gift',
-    puzzle: {
-      type: 'tree',
-      prompt: 'Escribe el nombre en cada nodo:',
-      generationLabels: ['Abuelos', 'Padres y tíos', 'Hermanos y primos'],
-      nodes: [
-        // Fila 0 · abuelos
-        { id: 'abuela-p', label: 'Madre de mi padre', answers: ['Guadalupe', 'Lupe'], generation: 0, row: 0.625 },
-        { id: 'abuelo-p', label: 'Padre de mi padre', answers: ['Antonio'], generation: 0, row: 1.625 },
-        { id: 'abuela-m', label: 'Madre de mi madre', answers: ['Dolores'], generation: 0, row: 3.875 },
-        // Fila 1 · padres y tíos
-        { id: 'soraya', label: 'Hermana de mi padre', answers: ['Soraya'], generation: 1, row: 0 },
-        { id: 'juanma', label: 'Su marido', answers: ['Juanma'], generation: 1, row: 1 },
-        { id: 'jose', label: 'Mi padre', answers: ['José'], generation: 1, row: 2.25, group: 'padres' },
-        { id: 'loli', label: 'Mi madre', answers: ['Loli'], generation: 1, row: 3.25, group: 'padres' },
-        { id: 'antonio-m', label: 'Hermano de mi madre', answers: ['Antonio'], generation: 1, row: 4.5 },
-        { id: 'rosa', label: 'Su mujer', answers: ['Rosa'], generation: 1, row: 5.5 },
-        // Fila 2 · hermanos y primos
-        { id: 'irene', label: 'Prima', answers: ['Irene'], generation: 2, row: 0, group: 'primos-p' },
-        { id: 'alejandro', label: 'Primo', answers: ['Alejandro'], generation: 2, row: 1, group: 'primos-p' },
-        { id: 'yo', label: 'Yo', answers: ['Iván'], generation: 2, row: 2.25 },
-        { id: 'hermano', label: 'Mi hermano', answers: ['Mark'], generation: 2, row: 3.25 },
-        { id: 'eric', label: 'Primo', answers: ['Eric'], generation: 2, row: 4.5, group: 'primos-m' },
-        { id: 'pol', label: 'Primo', answers: ['Pol'], generation: 2, row: 5.5, group: 'primos-m' },
-      ],
-      families: [
-        { parents: ['abuela-p', 'abuelo-p'], children: ['jose', 'soraya'] },
-        { parents: ['abuela-m'], children: ['loli', 'antonio-m'] },
-        { parents: ['jose', 'loli'], children: ['yo', 'hermano'] },
-        { parents: ['soraya', 'juanma'], children: ['irene', 'alejandro'] },
-        { parents: ['antonio-m', 'rosa'], children: ['eric', 'pol'] },
-      ],
+    title: 'Una última gasolinera',
+    reward: {
+      title: 'Una cartita para ti',
+      description: 'Un sobre para Paulikuskis.',
+      letter: {
+        greeting: 'Hola, Paulikuskis:',
+        paragraphs: [
+          'Te escribo esta mini cartita solo para agradecerte este añito que llevamos juntos. Ha sido complicado, pero hemos llegado hasta aquí. Y yo creo que el esfuerzo que hemos puesto los dos, sobre todo tú, ha valido la pena. Sé que los sacrificios que hacemos el uno por el otro valen y valdrán la pena siempre.',
+          'Cuando pasen los años y los aniversarios y nos pasen cosas buenas, las valoraremos muchísimo. Echaremos la vista atrás y sabremos que esos problemas y las cosas malas que hayan pasado no se comparan con todas las cosas buenas que nos quedan por vivir.',
+          'Aunque no sea tan moñas como tú, o al menos no lo parezca tanto, estoy deseando que lleguen esos días y tengamos todo lo que siempre hemos querido. Aunque, pensándolo bien, el camino hasta allí va a ser lo bonito.',
+          'Porque por muchas ganas que tenga de todo lo que nos espera, también me gusta mucho lo que ya tenemos. Me gusta contarte cualquier tontería que me ha pasado y que acabemos riéndonos de otra cosa. Me gusta que hasta ir a por un batido de pistacho pueda ser un plan que me haga ilusión solo porque voy contigo. Y me encanta que un día cualquiera pueda acabar siendo uno de esos que luego recordamos con un «¿te acuerdas?».',
+          'Gracias por las veces que has tenido paciencia conmigo y por todo lo que has hecho para que sigamos aquí. A veces doy por hecho que sabes lo mucho que lo valoro y luego se me olvida decírtelo. Hoy quería que lo tuvieras por escrito, por si un día te apetece volver a leerlo.',
+          'Tengo ganas de seguir haciendo planes contigo, de cumplir los que llevamos tiempo imaginando y de que nos salgan otros que ni se nos habían ocurrido. Y, entre tanto plan, también quiero más ratos de sofá, más abrazos de esos que duran un poquito más y más noches en las que digamos «venga, una más» y al final veamos tres.',
+          'Qué suerte haber contestado a aquella historia de las flores. Si pudiera volver a ese día, te escribiría otra vez. Y si me volvieras a decir que era un puntazo para una primera cita, me volvería a poner igual de contento.',
+          'Te quiero muchísimo, Paulikuskis. Y sí, después de escribirte todo esto, igual resulta que soy un poquito más moñas de lo que digo.',
+        ],
+        signature: 'Con todo mi amor, de tu Ivanchi',
+      },
     },
+    instructions: 'Vamos a recrear nuestro viaje de verano. ¿Te acuerdas de lo que nos costó calcular si nos quedaba gasolina para el siguiente tramo? Ahora te toca a ti. Sal de Venecia, pasa una vez por cada parada y llega a Pula. Pulsa una parada en el mapa para conducir hasta ella. Las carreteras indican cuánta gasolina gastas y solo puedes repostar una vez.',
+    allowReveal: false,
+    ornament: 'gift',
+    puzzle: { type: 'road-trip' },
   },
+
 
   // ── Día 4 · Mapa ────────────────────────────────────────────────
   {
     number: 4,
     title: 'Nuestro mapa',
+    reward: {
+      title: 'Noche de cine con nachos',
+      description: 'Tú eliges la peli que quieras ver. Yo pongo los nachos y la vemos juntos.',
+      icon: '🎬',
+    },
     instructions:
       'Explora el mapa y coloca un pin por cada lugar de nuestra historia.',
     hint: 'Casi todo está en Europa… menos una.',
@@ -165,28 +158,33 @@ export const days: CalendarDay[] = [
   {
     number: 5,
     title: 'Sopa de letras',
-    instructions: 'Encuentra las cinco palabras escondidas en la cuadrícula.',
+    instructions: 'Encuentra las siete palabras escondidas. Pueden ir en horizontal, en vertical o en diagonal, en ambos sentidos.',
+    reward: {
+      title: 'Un día en el refugio de perros',
+      description: 'Nos vamos juntos al refugio a pasear a los perros.',
+      icon: '🐾',
+    },
     allowReveal: false,
     ornament: 'heart',
     puzzle: {
       type: 'word-search',
-      prompt: 'Selecciona con el dedo o el ratón una línea de letras para encontrar las palabras.',
-      words: ['SOPITA', 'CACHONDA', 'GUITONS', 'PAULIKUSKIS', 'MOCHI'],
+      prompt: 'Arrastra desde la primera letra hasta la última.',
+      words: ['SOPITA', 'CACHONDA', 'GUITONS', 'PAULIKUSKIS', 'MOCHI', 'DESCOMER', 'LIBRITOS'],
       grid: [
-        ['P','A','U','L','I','K','U','S','K','I','S','A','R','E'],
-        ['M','E','L','O','N','A','T','I','S','U','R','V','Q','C'],
-        ['O','C','A','C','H','O','N','D','A','B','P','E','L','N'],
-        ['C','I','R','A','M','U','L','E','S','A','I','S','G','O'],
-        ['H','A','N','E','V','O','R','I','T','A','B','U','S','L'],
-        ['I','S','O','P','I','T','A','R','E','N','A','M','I','D'],
-        ['G','U','I','T','O','N','S','E','L','U','Z','A','N','A'],
-        ['R','A','C','I','M','O','L','E','S','T','I','N','A','S'],
-        ['E','N','T','R','A','V','E','S','O','L','A','C','I','M'],
-        ['S','A','B','O','R','E','S','T','A','R','D','E','C','O'],
-        ['L','U','N','A','R','E','S','P','I','N','T','A','M','O'],
-        ['A','M','O','R','C','I','T','O','S','D','E','V','E','R'],
-        ['B','E','S','U','G','O','S','A','L','A','D','O','S','E'],
-        ['T','E','Q','U','I','E','R','O','M','U','C','H','O','S'],
+        "OUATNFCXERDTNV".split(''),
+        "CCAJUIJREERMEZ".split(''),
+        "ISTDAAEMVCJXVU".split(''),
+        "PQICISOETSUNEH".split(''),
+        "ZAPKACATUAKLFD".split(''),
+        "UEOUSCSNOTIUGA".split(''),
+        "RBSERUHCCBQLPO".split(''),
+        "KFDNUMKORTOJEH".split(''),
+        "TEXLEGIINCFUHN".split(''),
+        "HOCPMMTTLDRETC".split(''),
+        "CKUIKONTUUALOX".split(''),
+        "SRMTSCIKMPALEU".split(''),
+        "AFQCCHUGCPKPIN".split(''),
+        "DCRAOICRSZENLR".split(''),
       ],
     },
   },

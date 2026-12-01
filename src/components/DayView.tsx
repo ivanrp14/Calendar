@@ -41,7 +41,7 @@ export function DayView({ day, status, completed, hinted, isDemo, onComplete, on
     puzzle?.type === 'toothbrush' || puzzle?.type === 'madrid-bar' || puzzle?.type === 'pet-hotel' || puzzle?.type === 'venice-route' ||
     puzzle?.type === 'first-date' || puzzle?.type === 'umbrellas' || puzzle?.type === 'pistachio' ||
     puzzle?.type === 'cinema-seats' || puzzle?.type === 'window-letter' || puzzle?.type === 'supply-packing' || puzzle?.type === 'pet-ages' ||
-    puzzle?.type === 'couch-stairs' || puzzle?.type === 'christmas-tree';
+    puzzle?.type === 'road-trip' || puzzle?.type === 'couch-stairs' || puzzle?.type === 'christmas-tree';
 
   return (
     <section className={`day-view day-view--${puzzle?.type ?? 'empty'}`} aria-labelledby="day-title">

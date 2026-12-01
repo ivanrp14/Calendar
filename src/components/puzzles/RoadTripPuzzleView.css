@@ -1,0 +1,175 @@
+.day-view--road-trip { max-width: 1150px; }
+.road-trip {
+  width: min(100%, 960px);
+  margin: 0 auto;
+  padding: clamp(5px, 1.3vw, 14px);
+  border: 1px solid #6e3c2b;
+  border-radius: 17px;
+  background: repeating-linear-gradient(105deg, #713c3026 0 1px, transparent 1px 5px),
+    radial-gradient(ellipse at 42% 0, #9e5d43, #69382d 75%);
+  box-shadow: inset 0 0 0 3px #fbc99626, 0 12px 30px #4e322344;
+}
+.trip-dashboard {
+  display: grid;
+  grid-template-columns: 1.15fr .8fr 1fr;
+  gap: clamp(4px, 1vw, 10px);
+  margin-bottom: clamp(5px, 1.3vw, 14px);
+  color: #512e25;
+  font: .9rem/1.3 var(--font-sans);
+}
+.trip-dashboard div {
+  padding: 8px clamp(4px, 1.4vw, 13px);
+  border: 1px solid #b9855c;
+  border-radius: 7px;
+  background: linear-gradient(150deg, #fff2d6, #ebcda2);
+  box-shadow: inset 0 0 0 2px #fff1d2aa, 0 2px 6px #33171033;
+}
+.trip-dashboard div > span:first-child { display: block; color: #7a4538; font-size: clamp(.67rem, 1.5vw, .87rem); }
+.trip-dashboard strong { display: block; margin-top: 3px; font-size: clamp(.78rem, 2vw, 1.12rem); }
+.trip-gauge { display: block; height: 7px; margin-top: 7px; border-radius: 999px; overflow: hidden; background: #663b35; }
+.trip-gauge span { display: block; height: 100%; background: #c48638; transition: width 670ms ease-in-out; }
+.trip-map { display: block; width: 100%; height: auto; }
+.trip-map-board {
+  position: relative;
+  border: 1px solid #b48b60;
+  border-radius: 9px;
+  background: #ead7ac url('../../assets/illustrations/mapa-adriatico.jpg') center / 100% 100% no-repeat;
+  box-shadow: 0 4px 11px #32170fc2;
+}
+.trip-map-stop, .trip-map-name, .trip-map-refuel { position: absolute; }
+.trip-map-stop {
+  z-index: 1;
+  width: 44px;
+  touch-action: manipulation;
+  height: 44px;
+  translate: -50% -50%;
+  border: 0;
+  border-radius: 50%;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.trip-map-stop:disabled { cursor: default; }
+.trip-map-stop::after {
+  content: '';
+  position: absolute;
+  inset: clamp(6px, 1.15vw, 12px);
+  border: 1.5px solid #a34a3c;
+  border-radius: 50%;
+  background: #c7754228;
+  pointer-events: none;
+  transition: background 180ms ease, box-shadow 180ms ease;
+}
+.trip-map-stop:disabled::after { opacity: 0; }
+.trip-map-stop:not(:disabled):hover::after,
+.trip-map-stop:focus-visible::after { background: #e6869a55; box-shadow: 0 0 0 4px #fff3d4c9; }
+.trip-map-stop:focus-visible, .trip-map-refuel:focus-visible { outline: 2px solid #632e44; outline-offset: 3px; }
+.trip-map-name {
+  translate: -50% calc(-50% - clamp(13px, 2.4vw, 23px));
+  white-space: nowrap;
+  color: #482737;
+  text-shadow: 0 0 4px #fff2ce, 0 1px 1px #fff2ce;
+  font: 700 clamp(.68rem, 2.2vw, 1.37rem)/1.1 var(--font-serif);
+}
+.trip-map-stop .trip-map-name { top: 50%; left: 50%; }
+.trip-map-stop:not(:disabled) .trip-map-name {
+  padding: 3px 6px;
+  border: 1px solid #91435880;
+  border-radius: 7px;
+  background: #fff2d5ee;
+}
+.trip-map-refuel {
+  z-index: 2;
+  translate: -50% clamp(14px, 2.6vw, 26px);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 36px;
+  padding: 3px 8px;
+  border: 1px solid #6d322b;
+  border-radius: 8px;
+  color: #fff9f0;
+  background: #8c423a;
+  font: 700 clamp(.69rem, 1.8vw, .87rem)/1 var(--font-sans);
+  cursor: pointer;
+}
+.trip-road path { fill: none; stroke-linecap: round; }
+.trip-road-edge { stroke: #8c6145; stroke-width: 6.5; }
+.trip-road-dashes { stroke: #fbddb0; stroke-width: 1.6; stroke-dasharray: 4 5; }
+.trip-road.is-traveled .trip-road-edge { stroke: #a63b45; stroke-width: 7; }
+.trip-road.is-traveled .trip-road-dashes { stroke: #ffe4ab; }
+.trip-toll circle { fill: #fff0cf; stroke: #886445; stroke-width: 1.3; }
+.trip-toll text { fill: #4e3025; font: 800 17px var(--font-serif); }
+.trip-stop circle { fill: #fff5dc; stroke: #684636; stroke-width: 2.5; }
+.trip-stop.is-visited circle { fill: #c05a5d; stroke: #7f3937; }
+.trip-pump { color: #983b37; fill: currentColor; stroke: currentColor; stroke-width: 1.5; }
+.trip-pump-window { fill: #ffebc4; stroke: none; }
+.trip-sea { fill: #345b60; paint-order: stroke; stroke: #d3e2d366; stroke-width: 2px; font: italic 19px var(--font-serif); letter-spacing: .24em; }
+.trip-compass circle, .trip-compass path { fill: none; stroke: #785640; stroke-width: .8; }
+.trip-compass .trip-compass-needle { fill: #785640; }
+.trip-compass text { fill: #785640; font: italic 11px var(--font-serif); }
+.trip-stamp { opacity: .73; color: #984747; }
+.trip-stamp rect { fill: #f7e1bc; stroke: currentColor; stroke-width: 1.8; stroke-dasharray: 2 2; }
+.trip-stamp path { fill: none; stroke: currentColor; stroke-width: 1.8; }
+.trip-stamp text { fill: currentColor; font: 700 8px var(--font-serif); letter-spacing: .12em; }
+.trip-pump.is-pumping { animation: trip-pump 400ms ease-in-out alternate 2; transform-box: fill-box; transform-origin: center; }
+.trip-car circle { fill: #332432; }
+.trip-controls { padding: clamp(13px, 3vw, 26px); background: #fae9c9; border-radius: 0 0 7px 7px; }
+.trip-controls-heading { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+.trip-controls-heading h3 { font: 400 clamp(1.45rem, 3vw, 2rem) var(--font-serif); }
+.trip-route { margin: 8px 0 13px; color: #754253; }
+.trip-feedback { min-height: 1.5em; margin: 10px 0 0; color: #662b41; }
+@keyframes trip-pump { to { transform: scale(1.34); } }
+@media (prefers-reduced-motion: reduce) { .trip-gauge span { transition: none; } }
+.trip-legend { padding: 9px clamp(13px, 3vw, 26px); background: #ebd0a6; color: #573625; margin-top: clamp(5px, 1.3vw, 14px); border-bottom: 1px solid #cfa984; border-radius: 7px 7px 0 0; }
+.trip-legend summary { cursor: pointer; font-weight: 650; }
+.trip-legend p { margin: 8px 0 0; }
+.trip-legend ul { margin-block: 4px; padding-left: 20px; }
+
+
+.trip-live-road {
+  fill: none;
+  stroke: #e19c47;
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  animation: trip-trace 1050ms linear both;
+}
+.trip-stop .trip-stop-ring {
+  fill: none;
+  stroke: #bb4c62;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: trip-stop-pulse 650ms ease-out both;
+}
+.trip-car .trip-wheel { stroke: #f3cc9a; stroke-width: 1; }
+.trip-car.is-driving .trip-wheel {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: trip-wheel-spin 230ms linear infinite;
+}
+.road-trip[data-animation='refuel'] .trip-gauge span {
+  background: repeating-linear-gradient(120deg, #f8d68b 0 8px, #e99e4a 8px 16px);
+  background-size: 32px 32px;
+  animation: trip-fuel-flow 650ms linear infinite;
+}
+.trip-arrival {
+  fill: #74324a;
+  stroke: #fff3d4;
+  stroke-width: 5px;
+  paint-order: stroke;
+  font: 800 24px var(--font-serif);
+  animation: trip-arrive 460ms var(--ease-spring) both;
+}
+@keyframes trip-trace { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+@keyframes trip-stop-pulse {
+  from { opacity: .8; transform: scale(.85); }
+  to { opacity: 0; transform: scale(2.4); }
+}
+@keyframes trip-wheel-spin { to { transform: rotate(360deg); } }
+@keyframes trip-fuel-flow { to { background-position: 32px 0; } }
+@keyframes trip-arrive {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .trip-stop .trip-stop-ring { display: none; } }

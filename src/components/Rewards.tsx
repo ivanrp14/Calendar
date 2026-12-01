@@ -1,3 +1,4 @@
+import { RewardLetter } from './RewardLetter';
 import { hasReward } from '../lib/puzzles';
 import type { CalendarDay, Progress, Reward } from '../types';
 import { Ornament } from './Ornament';
@@ -6,8 +7,10 @@ export function RewardDetails({ reward }: { reward: Reward }) {
   return (
     <>
       {reward.image && <img className="reward-image" src={reward.image} alt="" loading="lazy" />}
+      {reward.icon && <span className="reward-icon" aria-hidden="true">{reward.icon}</span>}
       <p className="reward-title">{reward.title}</p>
       <p>{reward.description}</p>
+      {reward.letter && <RewardLetter letter={reward.letter} />}
     </>
   );
 }

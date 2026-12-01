@@ -7,12 +7,43 @@ import { caesar, matchesAnswer, normalizeText } from './text';
 import { satelliteOverview, satelliteTiles } from './satellite';
 
 const cipher = days[1]?.puzzle as CipherPuzzle;
-const tree = days[2]?.puzzle as TreePuzzle;
+const tree: TreePuzzle = {
+      type: 'tree',
+      prompt: 'Escribe el nombre en cada nodo:',
+      generationLabels: ['Abuelos', 'Padres y tíos', 'Hermanos y primos'],
+      nodes: [
+        // Fila 0 · abuelos
+        { id: 'abuela-p', label: 'Madre de mi padre', answers: ['Guadalupe', 'Lupe'], generation: 0, row: 0.625 },
+        { id: 'abuelo-p', label: 'Padre de mi padre', answers: ['Antonio'], generation: 0, row: 1.625 },
+        { id: 'abuela-m', label: 'Madre de mi madre', answers: ['Dolores'], generation: 0, row: 3.875 },
+        // Fila 1 · padres y tíos
+        { id: 'soraya', label: 'Hermana de mi padre', answers: ['Soraya'], generation: 1, row: 0 },
+        { id: 'juanma', label: 'Su marido', answers: ['Juanma'], generation: 1, row: 1 },
+        { id: 'jose', label: 'Mi padre', answers: ['José'], generation: 1, row: 2.25, group: 'padres' },
+        { id: 'loli', label: 'Mi madre', answers: ['Loli'], generation: 1, row: 3.25, group: 'padres' },
+        { id: 'antonio-m', label: 'Hermano de mi madre', answers: ['Antonio'], generation: 1, row: 4.5 },
+        { id: 'rosa', label: 'Su mujer', answers: ['Rosa'], generation: 1, row: 5.5 },
+        // Fila 2 · hermanos y primos
+        { id: 'irene', label: 'Prima', answers: ['Irene'], generation: 2, row: 0, group: 'primos-p' },
+        { id: 'alejandro', label: 'Primo', answers: ['Alejandro'], generation: 2, row: 1, group: 'primos-p' },
+        { id: 'yo', label: 'Yo', answers: ['Iván'], generation: 2, row: 2.25 },
+        { id: 'hermano', label: 'Mi hermano', answers: ['Mark'], generation: 2, row: 3.25 },
+        { id: 'eric', label: 'Primo', answers: ['Eric'], generation: 2, row: 4.5, group: 'primos-m' },
+        { id: 'pol', label: 'Primo', answers: ['Pol'], generation: 2, row: 5.5, group: 'primos-m' },
+      ],
+      families: [
+        { parents: ['abuela-p', 'abuelo-p'], children: ['jose', 'soraya'] },
+        { parents: ['abuela-m'], children: ['loli', 'antonio-m'] },
+        { parents: ['jose', 'loli'], children: ['yo', 'hermano'] },
+        { parents: ['soraya', 'juanma'], children: ['irene', 'alejandro'] },
+        { parents: ['antonio-m', 'rosa'], children: ['eric', 'pol'] },
+      ],
+    };
 const map = days[3]?.puzzle as MapPuzzle;
 
 describe('contenido real de los días 1 a 4', () => {
   it('son jugables y de los tipos esperados', () => {
-    expect(days.slice(0, 4).map((d) => d.puzzle?.type)).toEqual(['toothbrush', 'cipher', 'tree', 'map']);
+    expect(days.slice(0, 4).map((d) => d.puzzle?.type)).toEqual(['toothbrush', 'cipher', 'road-trip', 'map']);
     for (const d of days.slice(0, 4)) expect(isPlayable(d)).toBe(true);
   });
   it('los días 1 y 2 no tienen pista', () => {

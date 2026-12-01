@@ -13,6 +13,8 @@ function duplicates(ids: string[]): boolean {
 export function validatePuzzle(puzzle: Puzzle): string[] {
   const errors: string[] = [];
   switch (puzzle.type) {
+    case 'road-trip':
+      break;
     case 'christmas-tree':
       if (puzzle.gifts.length !== 12 || puzzle.gifts.some((gift) => blank(gift.icon) || blank(gift.message)) ||
         blank(puzzle.trip.title) || puzzle.trip.message.length === 0 || puzzle.trip.message.some(blank)) errors.push('Faltan regalos o el mensaje del viaje.');
@@ -280,6 +282,8 @@ export function checkTree(
 /** Solución legible, igual para quien resuelve y para quien la revela. */
 export function describeSolution(puzzle: Puzzle): string[] {
   switch (puzzle.type) {
+    case 'road-trip':
+      return ['¡Llegaste a Pula tras completar las siete paradas!'];
     case 'christmas-tree':
       return [puzzle.trip.title, ...puzzle.trip.message];
     case 'couch-stairs':

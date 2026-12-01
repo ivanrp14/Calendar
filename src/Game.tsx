@@ -1,13 +1,15 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import chapterBook from './assets/illustrations/libro-adviento.png';
 import { CalendarGrid } from './components/CalendarGrid';
 import { DayView } from './components/DayView';
 import { HeartIcon } from './components/Decorations';
 import { Rewards } from './components/Rewards';
 import { DAY_COUNT, TEXTS } from './config';
+import { isDayOpen } from './lib/dates';
 import { completeDay, markHint } from './lib/progress';
 import { isPlayable } from './lib/puzzles';
 import { loadProgress, mergeProgress, parseProgress, saveProgress } from './lib/storage';
-import { Gallery, Lightbox, Polaroid } from './components/Photos';
+import { Gallery } from './components/Photos';
 import type { CalendarDay, CalendarStatus, Photo, Progress, SolveMethod } from './types';
 
 interface Props {
@@ -31,7 +33,6 @@ export function Game({ days, status, storageKey, isDemo = false, cloudSync = fal
   const progressRef = useRef(progress);
   const [selected, setSelected] = useState<number | null>(null);
   const [showRewards, setShowRewards] = useState(() => window.location.hash === '#premios');
-  const [featuredPhoto, setFeaturedPhoto] = useState<number | null>(null);
   const [saveFailed, setSaveFailed] = useState(false);
   const [sync, setSync] = useState<'pending' | 'saved' | 'offline'>('pending');
   const [syncAttempt, requestSync] = useState(0);
@@ -109,6 +110,9 @@ export function Game({ days, status, storageKey, isDemo = false, cloudSync = fal
 
   const day = selected === null ? undefined : days.find((d) => d.number === selected);
 
+  const openChapters = days.filter((chapter) => isDayOpen(status, chapter.number) && isPlayable(chapter));
+  const featured = openChapters.at(-1);
+
   return (
     <main className="app">
       <nav className="christmas-nav" aria-label="Navegación del calendario">
@@ -131,31 +135,39 @@ export function Game({ days, status, storageKey, isDemo = false, cloudSync = fal
         />
       ) : (
         <>
-          <div id="calendario" className="album-cover">
-            <header className="hero">
-              <p className="eyebrow">{TEXTS.eyebrow}</p>
+          <div className="storybook" id="calendario">
+            <header className="storybook-cover">
               <h1>{TEXTS.title}</h1>
-              <p className="message">{MESSAGES[status.phase]}</p>
-              <p className="counter">
-                <HeartIcon className="counter-heart" />
-                {lights} de {DAY_COUNT} luces encendidas
-              </p>
+              <div className="storybook-divider" aria-hidden="true"><HeartIcon /></div>
+              <p>{TEXTS.eyebrow}</p>
             </header>
-            {photos.length > 0 && <div className="cover-photos">
-              {photos.slice(0, 3).map((photo, index) => (
-                <Polaroid key={photo.src} photo={photo} onOpen={() => setFeaturedPhoto(index)} />
-              ))}
-            </div>}
-            <div className="paris-lights" aria-hidden="true">
-              {Array.from({ length: DAY_COUNT }, (_, index) => <span key={index} className={index < lights ? 'is-lit' : undefined} />)}
-            </div>
+            <section className="album-calendar" aria-labelledby="calendar-title" ref={calendarRef}>
+              <h2 id="calendar-title" className="sr-only">Capítulos del calendario</h2>
+              <CalendarGrid days={days} status={status} progress={progress} onOpen={setSelected} />
+            </section>
+            <section className="chapter-preview" aria-labelledby="chapter-preview-title">
+              <img src={chapterBook} alt="" width="360" height="250" decoding="async" />
+              <div className="chapter-preview-copy">
+                {featured ? (
+                  <>
+                    <p className="chapter-preview-number">Capítulo {String(featured.number).padStart(2, '0')}</p>
+                    <h2 id="chapter-preview-title">{featured.number === 1 ? 'Hay historias que empiezan sin saberlo.' : featured.title}</h2>
+                  </>
+                ) : <h2 id="chapter-preview-title">{MESSAGES[status.phase]}</h2>}
+                <div className="storybook-divider" aria-hidden="true"><HeartIcon /></div>
+              </div>
+              {featured && (
+                <button type="button" className="btn chapter-preview-button" onClick={() => setSelected(featured.number)}>
+                  {progress.completed[featured.number] ? 'Volver al capítulo' : 'Abrir capítulo'}
+                </button>
+              )}
+            </section>
+            <p className="counter">
+              <HeartIcon className="counter-heart" />
+              {lights} de {DAY_COUNT} luces encendidas
+            </p>
           </div>
-          <section className="album-calendar" aria-labelledby="calendar-title" ref={calendarRef}>
-            <h2 id="calendar-title">Los sobres</h2>
-            <CalendarGrid days={days} status={status} progress={progress} onOpen={setSelected} />
-          </section>
           <div className="home-memories"><Gallery photos={photos} title={TEXTS.galleryTitle} /></div>
-          {featuredPhoto !== null && <Lightbox photos={photos} index={featuredPhoto} onChange={setFeaturedPhoto} onClose={() => setFeaturedPhoto(null)} />}
         </>
       )}
       {cloudSync && sync === 'offline' && (

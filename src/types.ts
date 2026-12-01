@@ -247,13 +247,15 @@ export interface MapPuzzle {
   targets: MapTarget[];
 }
 
-export type Puzzle = ChoosePuzzle | OrderPuzzle | MatchPuzzle | WordSearchPuzzle | DifferencesPuzzle | CipherPuzzle | TreePuzzle | MapPuzzle | PhotoMapPuzzle | HangmanPuzzle | MenuPuzzle | QuizPuzzle | TextRoundsPuzzle | TilesPuzzle | MemoryPuzzle | RecallPuzzle | ChatPuzzle | PackingPuzzle | AlbumPuzzle | MysteryPuzzle | RiverPuzzle | ToothbrushPuzzle | MadridBarPuzzle | PetHotelPuzzle | VenicePuzzle | FirstDatePuzzle | UmbrellasPuzzle | LateThreePuzzle | PetAgesPuzzle | CouchStairsPuzzle | ChristmasTreePuzzle;
+export type Puzzle = { type: 'road-trip' } | ChoosePuzzle | OrderPuzzle | MatchPuzzle | WordSearchPuzzle | DifferencesPuzzle | CipherPuzzle | TreePuzzle | MapPuzzle | PhotoMapPuzzle | HangmanPuzzle | MenuPuzzle | QuizPuzzle | TextRoundsPuzzle | TilesPuzzle | MemoryPuzzle | RecallPuzzle | ChatPuzzle | PackingPuzzle | AlbumPuzzle | MysteryPuzzle | RiverPuzzle | ToothbrushPuzzle | MadridBarPuzzle | PetHotelPuzzle | VenicePuzzle | FirstDatePuzzle | UmbrellasPuzzle | LateThreePuzzle | PetAgesPuzzle | CouchStairsPuzzle | ChristmasTreePuzzle;
 
 /** Premio de una casilla. Texto libre; nunca guardes códigos canjeables aquí. */
 export interface Reward {
   title: string;
   description: string;
   image?: string;
+  icon?: string;
+  letter?: { greeting: string; paragraphs: string[]; signature: string };
 }
 
 /** Foto local (importada desde src/assets/photos). */
