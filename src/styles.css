@@ -94,20 +94,24 @@ p { margin: 0 0 0.75rem; }
 .christmas-nav a[aria-current], .christmas-nav a:hover { color: #fff6ea; border-color: #96384e; background: #96384e; }
 .christmas-nav a:focus-visible { outline: 2px solid #96384e; outline-offset: 3px; }
 
+.app--storybook { max-width: none; padding: 0 0 max(72px, env(safe-area-inset-bottom)); }
 .storybook {
-  position: relative; isolation: isolate; display: grid; justify-items: center;
-  padding: clamp(103px, 10.1vw, 155px) clamp(6px, 2.8vw, 42px) 25px;
+  position: relative; isolation: isolate; display: grid; align-content: start; justify-items: center;
+  min-height: 100svh;
+  padding: max(108px, 16svh, env(safe-area-inset-top)) max(var(--gutter), env(safe-area-inset-right))
+    25px max(var(--gutter), env(safe-area-inset-left));
 }
 .storybook::before {
   content: ''; position: absolute; z-index: -1;
-  inset: 0 calc(-1 * var(--gutter)) 0;
+  inset: 0;
   background:
     linear-gradient(0deg, #f8dcd9 0%, #f8dcd900 12%),
     url('./assets/illustrations/fondo-adviento-rosa.jpg') center top / 100% 100% no-repeat,
     #f8dcd9;
   pointer-events: none;
 }
-.storybook-cover { text-align: center; color: #872744; margin-bottom: clamp(15px, 1.65vw, 24px); }
+.storybook-cover { text-align: center; color: #872744; margin-bottom: clamp(12px, 1.5vw, 19px); }
+.storybook .christmas-nav { margin-bottom: clamp(14px, 1.8vw, 24px); }
 .storybook-cover h1 {
   font: italic 400 clamp(2.65rem, 7.3vw, 6.3rem)/.98 var(--font-serif);
   letter-spacing: -.077em; text-wrap: balance;
@@ -154,6 +158,7 @@ p { margin: 0 0 0.75rem; }
   background: linear-gradient(165deg, #bb526b, #8b2f48); box-shadow: 0 4px 10px #7f294c38;
 }
 .chapter-preview-button.btn:hover { background: #7d2942; }
+.home-memories { margin-inline: auto; max-width: 1800px; padding-inline: var(--gutter); }
 .home-memories .gallery {
   padding: clamp(16px, 3vw, 38px); border: 1px solid #e0b7ad; border-radius: 14px;
   background: linear-gradient(135deg, #fff5eb, #f9ded8); box-shadow: 0 9px 26px #8b3b4818;
@@ -182,8 +187,16 @@ p { margin: 0 0 0.75rem; }
 .reward-image { display: block; max-width: min(100%, 290px); height: auto; margin: 8px auto; border-radius: 8px; }
 
 @media (max-width: 620px) {
-  .storybook::before { background-size: auto, auto 610px, auto; }
-  .storybook { padding-inline: 0; }
+  .storybook {
+    --storybook-art-height: max(100svh, 610px);
+    padding-top: max(calc(var(--storybook-art-height) * .17 + 8px), env(safe-area-inset-top));
+  }
+  .storybook::before {
+    background-image:
+      linear-gradient(180deg, #f8dcd900 calc(var(--storybook-art-height) - 74px), #f8dcd9 var(--storybook-art-height)),
+      url('./assets/illustrations/fondo-adviento-rosa.jpg');
+    background-size: auto, auto var(--storybook-art-height), auto;
+  }
   .chapter-preview { width: 100%; grid-template-columns: minmax(72px, .7fr) minmax(0, 1fr); gap: 0 8px; padding-bottom: 13px; }
   .chapter-preview img { grid-row: span 2; }
   .chapter-preview-copy { padding: 10px 0; }
@@ -1204,6 +1217,7 @@ button.polaroid:active { transform: scale(0.96); }
 
 @media (min-width: 1000px) {
   .grid { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  .storybook .cell { max-height: clamp(126px, 15svh, 184px); }
   .clothesline { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 27px; }
   .dev-panel { right: 12px; left: auto; width: max-content; max-width: 380px; }
 }

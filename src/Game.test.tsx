@@ -274,11 +274,13 @@ describe('interfaz', () => {
   });
 
 
-  it('día 5: marca palabras en varios sentidos y desbloquea el premio del refugio', async () => {
+  it('día 5: muestra las palabras, permite arrastrar o tocar y desbloquea el ratón', async () => {
     const user = userEvent.setup();
     const { container } = render(<Game days={days} status={day24} storageKey={PROGRESS_KEY} />);
     await user.click(screen.getByRole('button', { name: /^Casilla 5,/ }));
-    expect(screen.queryByText('DESCOMER')).toBeNull();
+    const wordBank = screen.getByRole('list', { name: 'Palabras por descubrir' });
+    expect(within(wordBank).getAllByRole('listitem')).toHaveLength(7);
+    expect(within(wordBank).getByText('DESCOMER').classList.contains('is-found')).toBe(false);
     expect(screen.getByText('Palabras encontradas: 0 de 7 · Quedan: 7')).toBeTruthy();
     const paths = [
       [2, 1, 12, 11], [3, 3, 10, 10], [7, 2, 0, 9], [4, 11, 11, 4],
@@ -287,15 +289,21 @@ describe('interfaz', () => {
     for (const [index, [fromRow, fromColumn, toRow, toColumn]] of paths.entries()) {
       const first = container.querySelector(`.word-cell[data-row="${fromRow}"][data-column="${fromColumn}"]`)!;
       const last = container.querySelector(`.word-cell[data-row="${toRow}"][data-column="${toColumn}"]`)!;
-      fireEvent.pointerDown(first, { pointerId: 1 });
-      fireEvent.pointerUp(last, { pointerId: 1 });
+      if (index === 4) {
+        await user.click(first);
+        await user.click(last);
+      } else {
+        fireEvent.pointerDown(first, { pointerId: 1 });
+        fireEvent.pointerUp(last, { pointerId: 1 });
+      }
       if (index === 0) {
-        expect(screen.getByText('PAULIKUSKIS')).toBeTruthy();
+        expect(within(wordBank).getByText('PAULIKUSKIS').classList.contains('is-found')).toBe(true);
         expect(first.classList.contains('is-found')).toBe(true);
         expect(screen.getByText('Palabras encontradas: 1 de 7 · Quedan: 6')).toBeTruthy();
       }
     }
-    expect(screen.getByText('Un día en el refugio de perros')).toBeTruthy();
+    expect(screen.getByText('Un ratón gatito rosa')).toBeTruthy();
+    expect(container.querySelector('.reward-image')?.getAttribute('src')).toContain('raton-gatito-rosa.avif');
     expect(screen.queryByRole('button', { name: 'Revelar la solución' })).toBeNull();
   });
 

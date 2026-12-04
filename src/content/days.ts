@@ -4,6 +4,7 @@ import { photos } from './photos';
 import { laterDays } from './laterDays';
 import toothbrushArt from '../assets/illustrations/cepillo-fondo.png';
 import kinderBueno from '../assets/illustrations/kinder-bueno-white.png';
+import catMouse from '../assets/illustrations/raton-gatito-rosa.avif';
 
 /**
  * ============================================================
@@ -160,15 +161,15 @@ export const days: CalendarDay[] = [
     title: 'Sopa de letras',
     instructions: 'Encuentra las siete palabras escondidas. Pueden ir en horizontal, en vertical o en diagonal, en ambos sentidos.',
     reward: {
-      title: 'Un día en el refugio de perros',
-      description: 'Nos vamos juntos al refugio a pasear a los perros.',
-      icon: '🐾',
+      title: 'Un ratón gatito rosa',
+      description: 'Un ratoncito con forma de gato para ti, Paulikuskis.',
+      image: catMouse,
     },
     allowReveal: false,
     ornament: 'heart',
     puzzle: {
       type: 'word-search',
-      prompt: 'Arrastra desde la primera letra hasta la última.',
+      prompt: 'Arrastra de la primera letra a la última, o toca ambas letras por separado.',
       words: ['SOPITA', 'CACHONDA', 'GUITONS', 'PAULIKUSKIS', 'MOCHI', 'DESCOMER', 'LIBRITOS'],
       grid: [
         "OUATNFCXERDTNV".split(''),

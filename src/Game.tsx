@@ -113,12 +113,17 @@ export function Game({ days, status, storageKey, isDemo = false, cloudSync = fal
   const openChapters = days.filter((chapter) => isDayOpen(status, chapter.number) && isPlayable(chapter));
   const featured = openChapters.at(-1);
 
+  const isCalendarHome = !showRewards && !day;
+  const navigation = (
+    <nav className="christmas-nav" aria-label="Navegación del calendario">
+      <a href="#calendario" aria-current={isCalendarHome ? 'page' : undefined} onClick={() => setSelected(null)}>Calendario</a>
+      <a href="#premios" aria-current={showRewards ? 'page' : undefined}>Colección de premios</a>
+    </nav>
+  );
+
   return (
-    <main className="app">
-      <nav className="christmas-nav" aria-label="Navegación del calendario">
-        <a href="#calendario" aria-current={!showRewards && !day ? 'page' : undefined} onClick={() => setSelected(null)}>Calendario</a>
-        <a href="#premios" aria-current={showRewards ? 'page' : undefined}>Colección de premios</a>
-      </nav>
+    <main className={isCalendarHome ? 'app app--storybook' : 'app'}>
+      {!isCalendarHome && navigation}
       {showRewards ? <Rewards days={days} progress={progress} /> : day ? (
         <DayView
           day={day}
@@ -141,6 +146,7 @@ export function Game({ days, status, storageKey, isDemo = false, cloudSync = fal
               <div className="storybook-divider" aria-hidden="true"><HeartIcon /></div>
               <p>{TEXTS.eyebrow}</p>
             </header>
+            {navigation}
             <section className="album-calendar" aria-labelledby="calendar-title" ref={calendarRef}>
               <h2 id="calendar-title" className="sr-only">Capítulos del calendario</h2>
               <CalendarGrid days={days} status={status} progress={progress} onOpen={setSelected} />
