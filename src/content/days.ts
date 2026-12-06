@@ -7,6 +7,7 @@ import kinderBueno from '../assets/illustrations/kinder-bueno-white.png';
 import catMouse from '../assets/illustrations/raton-gatito-rosa.avif';
 import sofaMystery from '../assets/illustrations/misterio-sofa.png';
 import schokoBons from '../assets/illustrations/kinder-schoko-bons-white.webp';
+import patoAmor from '../assets/illustrations/pato-del-amor.jpg';
 
 /**
  * ============================================================
@@ -215,10 +216,31 @@ export const days: CalendarDay[] = [
   },
   {
     number: 7,
+    reward: {
+      title: 'El pato del amor',
+      description: 'Te quiero pato-da la vida ❤️',
+      image: patoAmor,
+    },
+    title: 'Cena en el Carnal',
+    instructions: 'La carne del Carnal ya está lista, pero el local está a rebosar. Abre paso al camarero para que llegue a nuestra mesa antes de que se enfríe.',
+    allowReveal: false,
+    ornament: 'bauble',
+    puzzle: { type: 'madrid-bar' },
+  },
+  {
+    number: 8,
+    title: 'El ahorcado',
+    instructions: 'Adivina las cuatro palabras. Tienes seis fallos por palabra y puedes volver a intentarlo.',
+    allowReveal: false,
+    ornament: 'bell',
+    puzzle: { type: 'hangman', words: ['SIFILIS', 'BESUGO', 'MIKASA', 'LEGENDARIO'] },
+  },
+  {
+    number: 9,
     title: '¿Dónde hicimos esta foto?',
     instructions: 'Recorre las fotos y coloca cada recuerdo en el mapa.',
     allowReveal: false,
-    ornament: 'bauble',
+    ornament: 'candy',
     puzzle: {
       type: 'photo-map',
       prompt: '¿Dónde estábamos?',
@@ -232,22 +254,6 @@ export const days: CalendarDay[] = [
         { id: 'pasta', photo: photos.pasta },
       ],
     },
-  },
-  {
-    number: 8,
-    title: 'El ahorcado',
-    instructions: 'Adivina las cuatro palabras. Tienes seis fallos por palabra y puedes volver a intentarlo.',
-    allowReveal: false,
-    ornament: 'bell',
-    puzzle: { type: 'hangman', words: ['SIFILIS', 'BESUGO', 'MIKASA', 'LEGENDARIO'] },
-  },
-  {
-    number: 9,
-    title: 'Cena en el Carnal',
-    instructions: 'La carne del Carnal ya está lista, pero el local está a rebosar. Abre paso al camarero para que llegue a nuestra mesa antes de que se enfríe.',
-    allowReveal: false,
-    ornament: 'candy',
-    puzzle: { type: 'madrid-bar' },
   },
   ...laterDays,
 ];
