@@ -30,8 +30,7 @@ export interface MysteryPuzzle {
 
 export interface RiverPuzzle {
   type: 'river';
-  sheep: number;
-  wolves: number;
+  artwork: string;
   capacity: number;
 }
 
@@ -247,7 +246,7 @@ export interface MapPuzzle {
   targets: MapTarget[];
 }
 
-export type Puzzle = { type: 'road-trip' } | ChoosePuzzle | OrderPuzzle | MatchPuzzle | WordSearchPuzzle | DifferencesPuzzle | CipherPuzzle | TreePuzzle | MapPuzzle | PhotoMapPuzzle | HangmanPuzzle | MenuPuzzle | QuizPuzzle | TextRoundsPuzzle | TilesPuzzle | MemoryPuzzle | RecallPuzzle | ChatPuzzle | PackingPuzzle | AlbumPuzzle | MysteryPuzzle | RiverPuzzle | ToothbrushPuzzle | MadridBarPuzzle | PetHotelPuzzle | VenicePuzzle | FirstDatePuzzle | UmbrellasPuzzle | LateThreePuzzle | PetAgesPuzzle | CouchStairsPuzzle | ChristmasTreePuzzle;
+export type Puzzle = { type: 'trapped-car' } | { type: 'grandma-safe' } | { type: 'road-trip' } | ChoosePuzzle | OrderPuzzle | MatchPuzzle | WordSearchPuzzle | DifferencesPuzzle | CipherPuzzle | TreePuzzle | MapPuzzle | PhotoMapPuzzle | HangmanPuzzle | MenuPuzzle | QuizPuzzle | TextRoundsPuzzle | TilesPuzzle | MemoryPuzzle | RecallPuzzle | ChatPuzzle | PackingPuzzle | AlbumPuzzle | MysteryPuzzle | RiverPuzzle | ToothbrushPuzzle | MadridBarPuzzle | PetHotelPuzzle | VenicePuzzle | FirstDatePuzzle | UmbrellasPuzzle | LateThreePuzzle | PetAgesPuzzle | CouchStairsPuzzle | ChristmasTreePuzzle;
 
 /** Premio de una casilla. Texto libre; nunca guardes códigos canjeables aquí. */
 export interface Reward {

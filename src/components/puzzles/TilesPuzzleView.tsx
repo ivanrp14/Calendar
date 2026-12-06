@@ -90,7 +90,7 @@ export function TilesPuzzleView({ puzzle, seed, onSolved }: { puzzle: TilesPuzzl
       {loadError ? <p className="notice">No se ha podido cargar la foto. Vuelve a abrir el sobre para intentarlo otra vez.</p> : !ratio ? (
         <p className="notice">Preparando los trocitos de la foto…</p>
       ) : (
-        <div className="torn-workspace">
+        <div className="torn-workspace" style={{ '--torn-columns': puzzle.size } as CSSProperties}>
           <div className="torn-mat">
             <div className={'torn-board' + (finished ? ' is-complete' : '')} ref={boardRef} style={{ aspectRatio: ratio }}
               onClick={(event) => {

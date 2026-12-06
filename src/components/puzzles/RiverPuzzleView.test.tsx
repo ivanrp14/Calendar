@@ -3,18 +3,26 @@ import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { RiverPuzzleView } from './RiverPuzzleView';
 import { crossRiver, initialRiver } from '../../lib/river';
-import type { RiverPuzzle } from '../../types';
+import { laterDays } from '../../content/laterDays';
 
-const puzzle: RiverPuzzle = { type: 'river', sheep: 3, wolves: 2, capacity: 2 };
+const puzzle = laterDays.find((day) => day.number === 17)?.puzzle;
+if (puzzle?.type !== 'river') throw new Error('El día 17 debe ser la travesía del río.');
 
 describe('la travesía del río', () => {
   it('rechaza viajes vacíos, sobrecargas y orillas peligrosas sin cambiar el estado', () => {
-    const initial = initialRiver(puzzle);
-    expect(crossRiver(puzzle, initial, [])).toBeNull();
-    expect(crossRiver(puzzle, initial, ['wolf-1', 'wolf-2', 'sheep-1'])).toBeNull();
-    expect(crossRiver(puzzle, initial, ['sheep-1', 'sheep-2'])).toBeNull();
-    expect(crossRiver(puzzle, initial, ['wolf-1', 'wolf-1'])).toBeNull();
-    expect(initial.animals.every((animal) => animal.side === 'left')).toBe(true);
+    const initial = initialRiver();
+    expect(initial.cargo).toHaveLength(6);
+    expect(crossRiver(puzzle, initial, [])).toHaveProperty('error');
+    expect(crossRiver(puzzle, initial, ['luka', 'nala', 'kibble-1'])).toHaveProperty('error');
+    expect(crossRiver(puzzle, initial, ['kibble-1', 'kibble-2'])).toHaveProperty('error', expect.stringContaining('orilla de salida'));
+    expect(crossRiver(puzzle, initial, ['luka', 'luka'])).toHaveProperty('error');
+    expect(initial.cargo.every((item) => item.side === 'left')).toBe(true);
+
+    const first = crossRiver(puzzle, initial, ['nala', 'luka']);
+    if (!('next' in first)) throw new Error(first.error);
+    const back = crossRiver(puzzle, first.next, ['nala']);
+    if (!('next' in back)) throw new Error(back.error);
+    expect(crossRiver(puzzle, back.next, ['nala', 'kibble-1'])).toHaveProperty('error', expect.stringContaining('orilla de llegada'));
   });
 
   it('permite corregir un viaje, deshacerlo y completar una solución', async () => {
@@ -22,28 +30,28 @@ describe('la travesía del río', () => {
     const solved = vi.fn();
     render(<RiverPuzzleView puzzle={puzzle} onSolved={solved} />);
     const click = async (name: string) => user.click(screen.getByRole('button', { name }));
-    await click('Oveja 1, subir a la barca');
-    await click('Oveja 2, subir a la barca');
+    await click('Pienso 1, subir a la barca');
+    await click('Pienso 2, subir a la barca');
     await click('Cruzar el río');
-    expect(screen.getByText(/quedarían más lobos/)).toBeTruthy();
+    expect(screen.getByText(/En la orilla de salida quedarían más mascotas que cuencos/)).toBeTruthy();
     expect(document.querySelector('.river-summary-label')?.textContent).toBe('Viajes 0');
-    await click('Oveja 1, bajar de la barca');
-    await click('Oveja 2, bajar de la barca');
-    await click('Lobo 1, subir a la barca');
-    await click('Lobo 2, subir a la barca');
+    await click('Pienso 1, bajar de la barca');
+    await click('Pienso 2, bajar de la barca');
+    await click('Nala, subir a la barca');
+    await click('Luka, subir a la barca');
     await click('Cruzar el río');
     expect(document.querySelector('.river-summary-label')?.textContent).toBe('Viajes 1');
     await click('Deshacer cruce');
     expect(document.querySelector('.river-summary-label')?.textContent).toBe('Viajes 0');
     const trips = [
-      ['Lobo 1', 'Lobo 2'], ['Lobo 1'], ['Oveja 1', 'Oveja 2'],
-      ['Oveja 1'], ['Oveja 1', 'Oveja 3'], ['Lobo 2'], ['Lobo 1', 'Lobo 2'],
+      ['Nala', 'Luka'], ['Nala'], ['Nala', 'Lily'], ['Nala'], ['Pienso 1', 'Pienso 2'], ['Luka', 'Pienso 1'],
+      ['Pienso 1', 'Pienso 3'], ['Lily'], ['Nala', 'Luka'], ['Nala'], ['Nala', 'Lily'],
     ];
     for (const trip of trips) {
       for (const animal of trip) await click(animal + ', subir a la barca');
       await click('Cruzar el río');
     }
-    expect(screen.getByText('¡Todos han llegado a la otra orilla!')).toBeTruthy();
+    expect(screen.getByText('¡Todos han cruzado con el pienso!')).toBeTruthy();
     expect(solved).not.toHaveBeenCalled();
     await click('Terminar la travesía');
     expect(solved).toHaveBeenCalledOnce();

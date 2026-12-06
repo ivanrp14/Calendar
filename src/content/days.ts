@@ -1,7 +1,7 @@
 import { dms } from '../lib/geo';
 import type { CalendarDay } from '../types';
-import { photos } from './photos';
 import { laterDays } from './laterDays';
+import firstConversation from '../assets/photos/primera-conversacion.jpeg';
 import toothbrushArt from '../assets/illustrations/cepillo-fondo.png';
 import kinderBueno from '../assets/illustrations/kinder-bueno-white.png';
 import catMouse from '../assets/illustrations/raton-gatito-rosa.avif';
@@ -221,11 +221,11 @@ export const days: CalendarDay[] = [
       description: 'Te quiero pato-da la vida ❤️',
       image: patoAmor,
     },
-    title: 'Cena en el Carnal',
-    instructions: 'La carne del Carnal ya está lista, pero el local está a rebosar. Abre paso al camarero para que llegue a nuestra mesa antes de que se enfríe.',
+    title: 'El coche atrapado',
+    instructions: 'Hemos ido de compras en tu coche, contigo al volante después de sacarte el carnet. Hemos aparcado un poco mal y ahora nuestro coche está atrapado. ¡Ayúdame a sacarlo del aparcamiento!',
     allowReveal: false,
     ornament: 'bauble',
-    puzzle: { type: 'madrid-bar' },
+    puzzle: { type: 'trapped-car' },
   },
   {
     number: 8,
@@ -234,27 +234,42 @@ export const days: CalendarDay[] = [
     allowReveal: false,
     ornament: 'bell',
     puzzle: { type: 'hangman', words: ['SIFILIS', 'BESUGO', 'MIKASA', 'LEGENDARIO'] },
+    reward: {
+      title: 'Tarde de cocina juntos',
+      description: 'Cocinamos tu postre favorito o tu plato favorito. Tú eliges y yo pago los ingredientes.',
+    },
   },
   {
     number: 9,
-    title: '¿Dónde hicimos esta foto?',
-    instructions: 'Recorre las fotos y coloca cada recuerdo en el mapa.',
+    title: 'Así empezó todo',
+    instructions: 'Nuestra primera conversación se ha desordenado. Elige qué mensaje iba después para reconstruirla.',
     allowReveal: false,
     ornament: 'candy',
     puzzle: {
-      type: 'photo-map',
-      prompt: '¿Dónde estábamos?',
-      // Añadir location con lat, lng, radiusKm y label al confirmar cada lugar.
-      targets: [
-        { id: 'noche', photo: photos.noche },
-        { id: 'arboles', photo: photos.arboles },
-        { id: 'coche', photo: photos.coche },
-        { id: 'flores', photo: photos.flores },
-        { id: 'postre', photo: photos.postre },
-        { id: 'pasta', photo: photos.pasta },
+      type: 'chat',
+      date: '3 de junio · 20:42',
+      storyImage: firstConversation,
+      messages: [
+        { id: 'flores', sender: 'ivan', text: 'esta bien saber cuales son tus favoritas asi ya se cuales regalarte 😌' },
+        { id: 'cita', sender: 'pareja', text: 'hombre es un puntazo para una primera cita eh :)' },
+        { id: 'risa', sender: 'ivan', text: 'jajajajja ya ves' },
+        { id: 'cuando', sender: 'ivan', text: 'cuando dices que la tenemos?' },
+        { id: 'encargo', sender: 'ivan', text: 'para ir encargandolas' },
+        { id: 'examenes', sender: 'pareja', text: 'mmmm yo cuando acabe exámenes', replyTo: 'cuando' },
       ],
+    },
+    reward: {
+      title: 'Una mini cartita de regalo',
+      description: 'Un sobre para Paulikuskis.',
+      letter: {
+        greeting: 'Hola, Paulikuskis',
+        paragraphs: [
+          'Te escribo esta mini cartita de regalo solo para recordarte que contestar a esa historia es lo mejor que he podido hacer nunca. Aunque me costó pensar algo guay para impresionarte, lo conseguí, jeje.',
+          'Sé que no es la típica historia de amor a primera vista como las de tus series favoritas, pero para mí es perfecta tal y como es por todo lo que vino después. Me alegro de que haya sido así.',
+        ],
+        signature: 'Te quiero mucho, Paulikuskis.',
+      },
     },
   },
   ...laterDays,
 ];
-

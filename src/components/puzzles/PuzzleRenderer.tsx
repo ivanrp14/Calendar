@@ -1,3 +1,5 @@
+import { TrappedCarPuzzleView } from './TrappedCarPuzzleView';
+import { GrandmaSafePuzzleView } from './GrandmaSafePuzzleView';
 import { RoadTripPuzzleView } from './RoadTripPuzzleView';
 import type { Puzzle } from '../../types';
 import { ChoosePuzzleView } from './ChoosePuzzleView';
@@ -41,6 +43,10 @@ interface Props {
 /** Elige el componente según `puzzle.type`. Añadir una mecánica = un caso nuevo aquí. */
 export function PuzzleRenderer({ puzzle, seed, onSolved }: Props) {
   switch (puzzle.type) {
+    case 'trapped-car':
+      return <TrappedCarPuzzleView onSolved={onSolved} />;
+    case 'grandma-safe':
+      return <GrandmaSafePuzzleView onSolved={onSolved} />;
     case 'road-trip':
       return <RoadTripPuzzleView onSolved={onSolved} />;
     case 'christmas-tree':

@@ -13,6 +13,8 @@ function duplicates(ids: string[]): boolean {
 export function validatePuzzle(puzzle: Puzzle): string[] {
   const errors: string[] = [];
   switch (puzzle.type) {
+    case 'trapped-car':
+    case 'grandma-safe':
     case 'road-trip':
       break;
     case 'christmas-tree':
@@ -48,9 +50,7 @@ export function validatePuzzle(puzzle: Puzzle): string[] {
       if (blank(puzzle.illustration)) errors.push('Falta la ilustración del cepillo.');
       break;
     case 'river':
-      if (!Number.isInteger(puzzle.sheep) || !Number.isInteger(puzzle.wolves) || !Number.isInteger(puzzle.capacity) ||
-        puzzle.sheep < 1 || puzzle.wolves < 1 || puzzle.wolves > puzzle.sheep || puzzle.capacity < 1 ||
-        puzzle.capacity > puzzle.sheep + puzzle.wolves) errors.push('El río necesita animales y capacidad válidos.');
+      if (blank(puzzle.artwork) || puzzle.capacity !== 2) errors.push('El río necesita la ilustración y una barca de dos plazas.');
       break;
     case 'mystery':
       if (blank(puzzle.image) || blank(puzzle.explanation) || puzzle.suspects.length < 2 || duplicates(puzzle.suspects.map((suspect) => suspect.id)) ||
@@ -282,6 +282,10 @@ export function checkTree(
 /** Solución legible, igual para quien resuelve y para quien la revela. */
 export function describeSolution(puzzle: Puzzle): string[] {
   switch (puzzle.type) {
+    case 'trapped-car':
+      return ['¡Nuestro coche ha salido del aparcamiento!'];
+    case 'grandma-safe':
+      return ['¡Encontraste el reloj de oro de la abuela!'];
     case 'road-trip':
       return ['¡Llegaste a Pula tras completar las siete paradas!'];
     case 'christmas-tree':
@@ -311,7 +315,7 @@ export function describeSolution(puzzle: Puzzle): string[] {
     case 'toothbrush':
       return ['¡El cepillo ha vuelto a su vaso!'];
     case 'river':
-      return ['¡Todos han llegado a la otra orilla!'];
+      return ['Nala, Luka y Lily han cruzado con los tres cuencos de pienso.'];
     case 'mystery':
       return [puzzle.suspects.find((suspect) => suspect.id === puzzle.culpritId)?.name ?? ''];
     case 'album':

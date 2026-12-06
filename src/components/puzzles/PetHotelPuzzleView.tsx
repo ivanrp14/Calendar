@@ -1,14 +1,15 @@
 ﻿import { useRef, useState, type CSSProperties, type PointerEvent } from 'react';
 import { createPortal } from 'react-dom';
 import type { PetHotelPuzzle } from '../../types';
+import { SheetSprite } from './SheetSprite';
 
 const guests = {
-  lily: { name: 'Lily', portrait: '44% 18%', color: '#d6a3a0' },
-  nala: { name: 'Nala', portrait: '83% 46%', color: '#d8b47c' },
-  luka: { name: 'Luka', portrait: '19% 19%', color: '#8bb8a9' },
-  maya: { name: 'Maya', portrait: '78% 15%', color: '#acaacb' },
-  merlin: { name: 'Merlin', portrait: '18% 47%', color: '#90aeca' },
-};
+  lily: { name: 'Lily', portrait: [476, 183, 270, 270], color: '#d6a3a0' },
+  nala: { name: 'Nala', portrait: [1744, 69, 346, 346], color: '#d8b47c' },
+  luka: { name: 'Luka', portrait: [67, 178, 292, 292], color: '#8bb8a9' },
+  maya: { name: 'Maya', portrait: [807, 7, 326, 326], color: '#acaacb' },
+  merlin: { name: 'Merlin', portrait: [1356, 25, 326, 326], color: '#90aeca' },
+} as const;
 type Guest = keyof typeof guests;
 type Room = Guest | null;
 const guestIds = Object.keys(guests) as Guest[];
@@ -25,10 +26,11 @@ const rules: { text: string; check: (rooms: Room[]) => boolean }[] = [
 ];
 
 function Portrait({ guest, src }: { guest: Guest; src: string }) {
-  return <span className="hotel-portrait" aria-hidden="true" style={{
-    backgroundImage: 'url("' + src + '")', backgroundPosition: guests[guest].portrait,
-    '--hotel-guest-color': guests[guest].color,
-  } as CSSProperties} />;
+  return (
+    <span className="hotel-portrait" aria-hidden="true" style={{ '--hotel-guest-color': guests[guest].color } as CSSProperties}>
+      <SheetSprite src={src} sheet={[2172, 724]} crop={guests[guest].portrait} />
+    </span>
+  );
 }
 
 export function PetHotelPuzzleView({ puzzle, onSolved }: { puzzle: PetHotelPuzzle; onSolved: () => void }) {

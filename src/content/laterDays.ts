@@ -1,8 +1,8 @@
 import type { CalendarDay } from '../types';
 import { photos } from './photos';
-import firstConversation from '../assets/photos/primera-conversacion.jpeg';
-import sofaMystery from '../assets/illustrations/misterio-sofa.png';
+import hotelGuests from '../assets/illustrations/hotel-huespedes.png';
 import hotelBackground from '../assets/illustrations/hotel-fondo.png';
+import riverArtwork from '../assets/illustrations/rio-mascotas.png';
 import agesAlbum from '../assets/illustrations/album-nala-lily.jpg';
 import { venicePuzzle } from './venice';
 import { christmasTreePuzzle } from './christmasTree';
@@ -12,13 +12,13 @@ export const laterDays: CalendarDay[] = [
   {
     number: 10, title: 'Una noche en el hotel de los cinco', allowReveal: false, ornament: 'heart',
     instructions: 'Hay cinco habitaciones y cinco huéspedes exigentes. Lee sus condiciones y decide quién duerme en cada puerta.',
-    puzzle: { type: 'pet-hotel', background: hotelBackground, portraits: sofaMystery },
+    puzzle: { type: 'pet-hotel', background: hotelBackground, portraits: hotelGuests },
   },
   {
     number: 11, title: 'Un recuerdo en piezas', allowReveal: false, ornament: 'gift',
-    instructions: 'Nuestra foto se ha roto en nueve trocitos. Júntalos para recuperar el recuerdo.',
-    puzzle: { type: 'tiles', photo: photos.venecia, size: 3 },
-    photo: photos.venecia,
+    instructions: 'Nuestra foto de pequeños se ha roto en 25 trocitos. Júntalos para recuperar el recuerdo.',
+    puzzle: { type: 'tiles', photo: photos.infancia, size: 5 },
+    photo: photos.infancia,
   },
   {
     number: 12, title: 'Nuestro álbum', allowReveal: false, ornament: 'bauble',
@@ -39,21 +39,9 @@ export const laterDays: CalendarDay[] = [
     ] },
   },
   {
-    number: 13, title: 'Así empezó todo', allowReveal: false, ornament: 'heart',
-    instructions: 'Nuestra primera conversación se ha desordenado. Elige qué mensaje iba después para reconstruirla.',
-    puzzle: {
-      type: 'chat',
-      date: '3 de junio · 20:42',
-      storyImage: firstConversation,
-      messages: [
-        { id: 'flores', sender: 'ivan', text: 'esta bien saber cuales son tus favoritas asi ya se cuales regalarte 😌' },
-        { id: 'cita', sender: 'pareja', text: 'hombre es un puntazo para una primera cita eh :)' },
-        { id: 'risa', sender: 'ivan', text: 'jajajajja ya ves' },
-        { id: 'cuando', sender: 'ivan', text: 'cuando dices que la tenemos?' },
-        { id: 'encargo', sender: 'ivan', text: 'para ir encargandolas' },
-        { id: 'examenes', sender: 'pareja', text: 'mmmm yo cuando acabe exámenes', replyTo: 'cuando' },
-      ],
-    },
+    number: 13, title: 'La caja fuerte de la Dolores', allowReveal: false, ornament: 'heart',
+    instructions: 'Tenemos que encontrar el reloj de oro de mi abuela para venderlo y poder pagar nuestra casa nueva. Lo guardó en esta caja fuerte y nos dejó una nota con tres pistas. ¿Podrás averiguar la combinación?',
+    puzzle: { type: 'grandma-safe' },
   },
   {
     number: 14,
@@ -92,8 +80,8 @@ export const laterDays: CalendarDay[] = [
   },
   {
     number: 17, title: 'La travesía del río', allowReveal: false, ornament: 'snowflake',
-    instructions: 'Ayuda a tres ovejas y dos lobos a cruzar el río. La barca lleva uno o dos animales y al menos uno debe viajar en cada trayecto. En cada orilla, si hay ovejas, nunca puede haber más lobos que ovejas.',
-    puzzle: { type: 'river', sheep: 3, wolves: 2, capacity: 2 },
+    instructions: 'Lleva a Nala, Luka y Lily a la otra orilla con sus tres cuencos de pienso. La barca puede llevar una o dos fichas en cada viaje, entre mascotas y cuencos.',
+    puzzle: { type: 'river', artwork: riverArtwork, capacity: 2 },
   },
   {
     number: 18, title: 'Aquí cabe todo', allowReveal: false, ornament: 'gift',

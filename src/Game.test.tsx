@@ -66,7 +66,7 @@ describe('interfaz', () => {
   it('muestra la explicación del misterio solo después de acertar', async () => {
     const user = userEvent.setup();
     render(<Game days={days} status={day24} storageKey={PROGRESS_KEY} />);
-    await user.click(screen.getByRole('button', { name: /^Casilla 14,/ }));
+    await user.click(screen.getByRole('button', { name: /^Casilla 6,/ }));
     expect(screen.queryByText('Así se resuelve el caso')).toBeNull();
     await user.click(screen.getByRole('radio', { name: /^Lily/ }));
     await user.click(screen.getByRole('button', { name: 'Acusar' }));
@@ -75,7 +75,7 @@ describe('interfaz', () => {
     await user.click(screen.getByRole('button', { name: 'Acusar' }));
     expect(screen.getByText('Así se resuelve el caso')).toBeTruthy();
     expect(screen.getByText(/Si Luka mintiera/)).toBeTruthy();
-    expect(JSON.parse(window.localStorage.getItem(PROGRESS_KEY) ?? '{}').completed).toEqual({ 14: 'solved' });
+    expect(JSON.parse(window.localStorage.getItem(PROGRESS_KEY) ?? '{}').completed).toEqual({ 6: 'solved' });
   });
   it('permite volver a jugar el álbum si ya se había completado', async () => {
     const user = userEvent.setup();
@@ -104,42 +104,106 @@ describe('interfaz', () => {
       await user.click(screen.getByRole('button', { name: index === 3 ? 'Terminar' : 'Siguiente palabra' }));
     }
     expect(screen.getByText('¡Resuelto!')).toBeTruthy();
+    expect(screen.getByText('Tarde de cocina juntos')).toBeTruthy();
+    expect(screen.getByText(/yo pago los ingredientes/)).toBeTruthy();
     expect(JSON.parse(window.localStorage.getItem(PROGRESS_KEY) ?? '{}').completed).toEqual({ 8: 'solved' });
   });
 
-  it('Cena en el Carnal permite mover una mesa en ambos ejes y deshacer el movimiento', async () => {
-    const user = userEvent.setup();
-    render(<Game days={days} status={day24} storageKey={PROGRESS_KEY} />);
-    await user.click(screen.getByRole('button', { name: /^Casilla 9,/ }));
-    await user.click(screen.getByRole('button', { name: /^Camarero,/ }));
-    expect(screen.getByText('Camarero · Sin espacio para moverse')).toBeTruthy();
-    expect(screen.queryByRole('button', { name: 'Revelar la solución' })).toBeNull();
-    await user.click(screen.getByRole('button', { name: /^Clientes junto a la pared,/ }));
-    await user.click(screen.getByRole('button', { name: 'Mover Clientes junto a la pared 1 casilla hacia arriba' }));
-    await user.click(screen.getByRole('button', { name: /^Banqueta del fondo,/ }));
-    await user.click(screen.getByRole('button', { name: 'Mover Banqueta del fondo 1 casilla hacia la izquierda' }));
-    await user.click(screen.getByRole('button', { name: /^Mesa del fondo,/ }));
-    await user.click(screen.getByRole('button', { name: 'Mover Mesa del fondo 1 casilla hacia la derecha' }));
-    await user.click(screen.getByRole('button', { name: /^Mesa de las tapas,/ }));
-    expect(screen.getByRole('button', { name: 'Mover Mesa de las tapas 1 casilla hacia la izquierda' })).toBeTruthy();
-    await user.click(screen.getByRole('button', { name: 'Mover Mesa de las tapas 1 casilla hacia abajo' }));
-    expect(screen.getByRole('button', { name: /^Mesa de las tapas,.*fila 6, columna 3$/ })).toBeTruthy();
-    expect(screen.getByText('4', { selector: '.madrid-counts strong' })).toBeTruthy();
-    await user.click(screen.getByRole('button', { name: 'Deshacer' }));
-    expect(screen.getByText('3', { selector: '.madrid-counts strong' })).toBeTruthy();
-    expect(screen.queryByText('¡Resuelto!')).toBeNull();
-  });
-
-  it('el día 7 muestra las fotos y espera los lugares antes de permitir comprobar', async () => {
+  it('el día 7 permite deshacer y guarda el puzle al sacar el coche', async () => {
     const user = userEvent.setup();
     render(<Game days={days} status={day24} storageKey={PROGRESS_KEY} />);
     await user.click(screen.getByRole('button', { name: /^Casilla 7,/ }));
-    expect(screen.getByRole('img', { name: 'Los dos de noche, con un edificio iluminado al fondo' })).toBeTruthy();
-    expect((screen.getByRole('button', { name: 'Comprobar y seguir' }) as HTMLButtonElement).disabled).toBe(true);
-    await user.click(screen.getByRole('button', { name: 'Pregunta 2' }));
-    expect(screen.getByRole('img', { name: 'Selfie de los dos bajo los árboles' })).toBeTruthy();
-    expect(window.localStorage.getItem(PROGRESS_KEY)).toBeNull();
+    expect(screen.getByRole('button', { name: 'Mover Nuestro coche 1 casilla a la derecha' })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Mover Nuestro coche 2 casillas a la derecha' })).toBeNull();
+    const board = screen.getByRole('group', { name: 'Aparcamiento de seis por seis casillas' });
+    vi.spyOn(board, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 360, 360));
+    const blueCar = screen.getByRole('button', { name: /^Coche 1,/ });
+    for (const [type, y] of [['pointerdown', 210], ['pointermove', 270], ['pointerup', 270]] as const) {
+      fireEvent(blueCar, Object.assign(new Event(type, { bubbles: true }), {
+        isPrimary: true, button: 0, pointerId: 1, clientX: 330, clientY: y,
+      }));
+    }
+    expect(screen.getByText('1 movimiento')).toBeTruthy();
+    await user.click(screen.getByRole('button', { name: 'Deshacer' }));
+    expect(screen.getByText('0 movimientos')).toBeTruthy();
+    await user.click(blueCar);
+    await user.keyboard('{ArrowDown}');
+    expect(screen.getByText('1 movimiento')).toBeTruthy();
+    await user.click(screen.getByRole('button', { name: 'Deshacer' }));
+
+    const route = [
+      ['Coche 1', '1 casilla hacia abajo'],
+      ['Coche 8', '2 casillas hacia abajo'],
+      ['Coche 5', '2 casillas a la derecha'],
+      ['Coche 7', '4 casillas a la derecha'],
+      ['Coche 4', '2 casillas hacia arriba'],
+      ['Nuestro coche', '3 casillas a la derecha'],
+      ['Furgoneta 2', '2 casillas hacia arriba'],
+      ['Furgoneta 6', '2 casillas hacia arriba'],
+      ['Coche 3', '3 casillas a la izquierda'],
+      ['Furgoneta 2', '2 casillas hacia abajo'],
+      ['Nuestro coche', '2 casillas a la izquierda'],
+      ['Coche 4', '3 casillas hacia abajo'],
+      ['Coche 5', '1 casilla a la izquierda'],
+      ['Coche 7', '1 casilla a la izquierda'],
+      ['Coche 8', '2 casillas hacia arriba'],
+      ['Nuestro coche', '3 casillas a la derecha'],
+    ];
+    for (const [car, move] of route) {
+      await user.click(screen.getByRole('button', { name: new RegExp('^' + car + ',') }));
+      await user.click(screen.getByRole('button', { name: `Mover ${car} ${move}` }));
+    }
+    await user.click(screen.getByRole('button', { name: '¡Hemos salido!' }));
+    expect(screen.getByText('¡Resuelto!')).toBeTruthy();
+    expect(JSON.parse(window.localStorage.getItem(PROGRESS_KEY) ?? '{}').completed).toEqual({ 7: 'solved' });
   });
+
+  it('el día 9 desbloquea la carta al reconstruir la primera conversación', async () => {
+    const user = userEvent.setup();
+    render(<Game days={days} status={day24} storageKey={PROGRESS_KEY} />);
+    await user.click(screen.getByRole('button', { name: /^Casilla 9,/ }));
+    expect(screen.getByRole('heading', { name: 'Así empezó todo' })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Abrir carta' })).toBeNull();
+    for (const message of [/esta bien saber/, /hombre es un puntazo/, /jajajajja ya ves/, /cuando dices que la tenemos/, /para ir encargandolas/, /mmmm yo cuando acabe/]) {
+      await user.click(screen.getByRole('button', { name: message }));
+    }
+    await user.click(screen.getByRole('button', { name: 'Guardar nuestra conversación' }));
+    expect(screen.getByRole('button', { name: 'Abrir carta' })).toBeTruthy();
+    const letter = within(document.querySelector<HTMLDialogElement>('.reward-letter-dialog')!);
+    expect(letter.getByText(/contestar a esa historia/)).toBeTruthy();
+    expect(letter.getByText('Te quiero mucho, Paulikuskis.')).toBeTruthy();
+  });
+
+  it('el día 13 conserva los diales tras un fallo y guarda el reloj al abrir la caja fuerte', async () => {
+    const user = userEvent.setup();
+    render(<Game days={days} status={day24} storageKey={PROGRESS_KEY} />);
+    await user.click(screen.getByRole('button', { name: /^Casilla 13,/ }));
+    expect(screen.getByRole('heading', { name: 'La caja fuerte de la Dolores' })).toBeTruthy();
+    expect(screen.queryByText('Nuestra foto en el coche')).toBeNull();
+
+    const open = screen.getByRole('button', { name: 'Abrir la caja fuerte' });
+    const left = screen.getByRole('button', { name: 'Subir dial izquierdo' });
+    await user.click(left);
+    await user.click(open);
+    expect(screen.getByText(/La caja sigue cerrada/)).toBeTruthy();
+    expect(screen.getByLabelText('Cifra del dial izquierdo').textContent).toBe('1');
+    expect(window.localStorage.getItem(PROGRESS_KEY)).toBeNull();
+
+    for (let turn = 0; turn < 3; turn++) {
+      await user.click(left);
+      await user.click(screen.getByRole('button', { name: 'Bajar dial derecho' }));
+    }
+    const center = screen.getByRole('button', { name: 'Bajar dial central' });
+    await user.click(center);
+    await user.click(center);
+    await user.click(open);
+
+    expect(screen.getByText(/La caja está abierta/)).toBeTruthy();
+    await user.click(screen.getByRole('button', { name: 'Recoger el reloj' }));
+    expect(screen.getByText('¡Resuelto!')).toBeTruthy();
+    expect(JSON.parse(window.localStorage.getItem(PROGRESS_KEY) ?? '{}').completed).toEqual({ 13: 'solved' });
+  });
+
   it('antes del 1 de diciembre: portada con todas las casillas bloqueadas y mensaje de bienvenida', () => {
     render(<Game days={demo} status={{ phase: 'before' }} storageKey={DEMO_PROGRESS_KEY} />);
     expect(screen.getByText(TEXTS.welcomeMessage)).toBeTruthy();

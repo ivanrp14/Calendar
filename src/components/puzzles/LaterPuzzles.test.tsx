@@ -4,6 +4,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { PuzzleRenderer } from './PuzzleRenderer';
 import { shuffleDifferent } from '../../lib/puzzles';
 import type { Puzzle } from '../../types';
+import { days } from '../../content/days';
 import { laterDays } from '../../content/laterDays';
 import { canPack, occupiedPacking, rotatePacking, type PackedPiece } from '../../lib/packing';
 
@@ -12,8 +13,8 @@ afterEach(() => { vi.useRealTimers(); vi.restoreAllMocks(); });
 
 describe('juegos de los últimos días', () => {
   it('el misterio tiene un único culpable que miente y permite corregir una acusación', async () => {
-    const puzzle = laterDays.find((day) => day.number === 14)!.puzzle!;
-    if (puzzle.type !== 'mystery') throw new Error('El día 14 debe ser el misterio.');
+    const puzzle = days.find((day) => day.number === 6)!.puzzle!;
+    if (puzzle.type !== 'mystery') throw new Error('El día 6 debe ser el misterio.');
     const statements: Record<string, (culprit: string) => boolean> = {
       lily: (culprit) => culprit !== 'nala' && culprit !== 'luka',
       nala: (culprit) => culprit !== 'maya' && culprit !== 'lily',
@@ -101,9 +102,9 @@ describe('juegos de los últimos días', () => {
   it('reconstruye el primer chat en orden y conserva las respuestas citadas', async () => {
     const user = userEvent.setup();
     const solved = vi.fn();
-    const puzzle = laterDays.find((day) => day.number === 13)!.puzzle!;
-    if (puzzle.type !== 'chat') throw new Error('El día 13 debe ser el chat.');
-    render(<PuzzleRenderer puzzle={puzzle} seed={13} onSolved={solved} />);
+    const puzzle = days.find((day) => day.number === 9)!.puzzle!;
+    if (puzzle.type !== 'chat') throw new Error('El día 9 debe ser el chat.');
+    render(<PuzzleRenderer puzzle={puzzle} seed={9} onSolved={solved} />);
     await user.click(screen.getByRole('button', { name: /mmmm yo cuando acabe exámenes/ }));
     expect(document.querySelectorAll('.chat-message')).toHaveLength(0);
     expect(solved).not.toHaveBeenCalled();
@@ -137,13 +138,15 @@ describe('juegos de los últimos días', () => {
     expect(solved).toHaveBeenCalledOnce();
   });
 
-  it('completa la foto únicamente al colocar todas las piezas', async () => {
+  it('completa la foto del día 11 únicamente al colocar las 25 piezas', async () => {
     const user = userEvent.setup();
     const solved = vi.fn();
     const image = document.createElement('img');
     Object.defineProperties(image, { naturalWidth: { value: 1000 }, naturalHeight: { value: 750 } });
     vi.spyOn(window, 'Image').mockImplementation(function () { return image; });
-    render(<PuzzleRenderer puzzle={{ type: 'tiles', photo: photo('Canal'), size: 3 }} seed={11} onSolved={solved} />);
+    const puzzle = laterDays.find((day) => day.number === 11)?.puzzle;
+    if (puzzle?.type !== 'tiles') throw new Error('El día 11 debe ser el puzle de la foto.');
+    render(<PuzzleRenderer puzzle={puzzle} seed={11} onSolved={solved} />);
     fireEvent.load(image);
     const board = document.querySelector('.torn-board')!;
     vi.spyOn(board, 'getBoundingClientRect').mockReturnValue({
@@ -151,10 +154,10 @@ describe('juegos de los últimos días', () => {
     });
     await user.click(screen.getByRole('button', { name: 'Pieza 1' }));
     fireEvent.click(board, { clientX: 900, clientY: 700 });
-    expect(screen.getByText(/Piezas encajadas 0 de 9/)).toBeTruthy();
-    for (let index = 0; index < 9; index++) {
+    expect(screen.getByText('Piezas encajadas 0 de 25')).toBeTruthy();
+    for (let index = 0; index < 25; index++) {
       await user.click(screen.getByRole('button', { name: 'Pieza ' + (index + 1) }));
-      fireEvent.click(board, { clientX: (index % 3 + 0.5) * 1000 / 3, clientY: (Math.floor(index / 3) + 0.5) * 750 / 3 });
+      fireEvent.click(board, { clientX: (index % 5 + 0.5) * 1000 / 5, clientY: (Math.floor(index / 5) + 0.5) * 750 / 5 });
     }
     expect(solved).not.toHaveBeenCalled();
     await user.click(screen.getByRole('button', { name: 'Guardar nuestro recuerdo' }));
