@@ -4,6 +4,7 @@ import hotelGuests from '../assets/illustrations/hotel-huespedes.png';
 import hotelBackground from '../assets/illustrations/hotel-fondo.png';
 import riverArtwork from '../assets/illustrations/rio-mascotas.png';
 import agesAlbum from '../assets/illustrations/album-nala-lily.jpg';
+import pinkCase from '../assets/illustrations/funda-rosa.jpg';
 import { venicePuzzle } from './venice';
 import { christmasTreePuzzle } from './christmasTree';
 
@@ -12,17 +13,32 @@ export const laterDays: CalendarDay[] = [
   {
     number: 10, title: 'Una noche en el hotel de los cinco', allowReveal: false, ornament: 'heart',
     instructions: 'Hay cinco habitaciones y cinco huéspedes exigentes. Lee sus condiciones y decide quién duerme en cada puerta.',
+    reward: {
+      title: 'Una funda rosa',
+      description: 'Una funda rosa para ti, Paulikuskis.',
+      image: pinkCase,
+    },
     puzzle: { type: 'pet-hotel', background: hotelBackground, portraits: hotelGuests },
   },
   {
     number: 11, title: 'Un recuerdo en piezas', allowReveal: false, ornament: 'gift',
     instructions: 'Nuestra foto de pequeños se ha roto en 25 trocitos. Júntalos para recuperar el recuerdo.',
+    reward: {
+      title: 'Un juguete para los dos',
+      description: 'Un juguete para disfrutar los dos juntos, jeje.',
+      icon: '😏',
+    },
     puzzle: { type: 'tiles', photo: photos.infancia, size: 5 },
     photo: photos.infancia,
   },
   {
     number: 12, title: 'Nuestro álbum', allowReveal: false, ornament: 'bauble',
     instructions: 'Cada página tiene una fecha. Encuentra la foto que pertenece a cada una y completa nuestro álbum.',
+    reward: {
+      title: 'Una cena de sushi por tu cumple',
+      description: 'En un mes es tu cumpleaños, así que te adelanto el regalito: una cena de sushi.',
+      icon: '🍣',
+    },
     // Fechas tomadas de los metadatos o del nombre de archivo. Revisar con las fechas originales.
     puzzle: { type: 'album', entries: [
       { id: 'guino', date: '13 de septiembre de 2025', photo: photos.guino },
