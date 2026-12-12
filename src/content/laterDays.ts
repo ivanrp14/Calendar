@@ -55,16 +55,31 @@ export const laterDays: CalendarDay[] = [
     ] },
   },
   {
-    number: 13, title: 'La caja fuerte de la Dolores', allowReveal: false, ornament: 'heart',
-    instructions: 'Tenemos que encontrar el reloj de oro de mi abuela para venderlo y poder pagar nuestra casa nueva. Lo guardó en esta caja fuerte y nos dejó una nota con tres pistas. ¿Podrás averiguar la combinación?',
-    puzzle: { type: 'grandma-safe' },
+    number: 13, title: '¿Cuántos meses tienen Nala y Lily?', allowReveal: false, ornament: 'heart',
+    instructions: 'Alguien olvidó anotar sus edades en el álbum. Lee las notas y deduce cuántos meses tiene hoy cada una en este acertijo.',
+    reward: {
+      title: 'Una escapada a donde tú elijas',
+      description: 'Tú eliges el destino y yo pongo el coche y la gasolina.',
+      icon: '🚗',
+    },
+    puzzle: { type: 'pet-ages', illustration: agesAlbum },
   },
   {
     number: 14,
-    title: 'Encuentra las 10 diferencias',
-    instructions: 'Compara las dos fotos y toca las diferencias en la foto modificada.',
+    title: 'Parejas de recuerdos',
+    reward: {
+      title: 'Premio secreto',
+      description: 'Pista: mira en un calcetín de un gran hombre.',
+      icon: '🎁',
+    },
+    instructions: 'Da la vuelta a las cartas y encuentra las seis parejas de fotos.',
     allowReveal: false,
     ornament: 'star',
+    puzzle: { type: 'memory', photos: [photos.noche, photos.venecia, photos.coche, photos.pasta, photos.flores, photos.gato] },
+  },
+  {
+    number: 15, title: 'Encuentra las 10 diferencias', allowReveal: false, ornament: 'heart',
+    instructions: 'Compara las dos fotos y toca las diferencias en la foto modificada.',
     puzzle: {
       type: 'differences',
       prompt: 'Toca un detalle diferente en la segunda foto para marcarlo.',
@@ -83,11 +98,6 @@ export const laterDays: CalendarDay[] = [
         { id: 'cuadro', x: 95, y: 12, radius: 5 },
       ],
     },
-  },
-  {
-    number: 15, title: 'Parejas de recuerdos', allowReveal: false, ornament: 'heart',
-    instructions: 'Da la vuelta a las cartas y encuentra las seis parejas de fotos.',
-    puzzle: { type: 'memory', photos: [photos.noche, photos.venecia, photos.coche, photos.pasta, photos.flores, photos.gato] },
   },
   {
     number: 16, title: 'Perdidos entre los canales de Venecia', allowReveal: false, ornament: 'star',
@@ -132,9 +142,9 @@ export const laterDays: CalendarDay[] = [
     puzzle: { type: 'cinema-seats' },
   },
   {
-    number: 22, title: '¿Cuántos meses tienen Nala y Lily?', allowReveal: false, ornament: 'heart',
-    instructions: 'Alguien olvidó anotar sus edades en el álbum. Lee las notas y deduce cuántos meses tiene hoy cada una en este acertijo.',
-    puzzle: { type: 'pet-ages', illustration: agesAlbum },
+    number: 22, title: 'La caja fuerte de la Dolores', allowReveal: false, ornament: 'heart',
+    instructions: 'Tenemos que encontrar el reloj de oro de mi abuela para venderlo y poder pagar nuestra casa nueva. Lo guardó en esta caja fuerte y nos dejó una nota con tres pistas. ¿Podrás averiguar la combinación?',
+    puzzle: { type: 'grandma-safe' },
   },
   {
     number: 23, title: '¡PIVOT!', allowReveal: false, ornament: 'star',
