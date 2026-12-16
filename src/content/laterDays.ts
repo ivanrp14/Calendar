@@ -101,6 +101,11 @@ export const laterDays: CalendarDay[] = [
   },
   {
     number: 16, title: 'Perdidos entre los canales de Venecia', allowReveal: false, ornament: 'star',
+    reward: {
+      title: 'Un paseo con perritos',
+      description: 'Vale por una visita juntos a un centro de adopción de animales para sacar a pasear a los perritos.',
+      icon: '🐾',
+    },
     instructions: 'Seis fotos de nuestro viaje se han quedado en los canales. Sube a la góndola, recupéralas y llega al muelle antes de quedarte sin remadas.',
     puzzle: venicePuzzle,
   },
