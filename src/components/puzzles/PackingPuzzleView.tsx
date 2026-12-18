@@ -136,6 +136,7 @@ export function PackingPuzzleView({ puzzle, onSolved }: { puzzle: PackingPuzzle;
       moved: drag.moved || Math.hypot(event.clientX - drag.startX, event.clientY - drag.startY) > 5 };
     dragRef.current = next;
     if (next.moved) {
+      setSelected(drag.id);
       setGhost(next);
       setPreview(candidateAt(drag.id, event.clientX, event.clientY));
     }
@@ -173,6 +174,11 @@ export function PackingPuzzleView({ puzzle, onSolved }: { puzzle: PackingPuzzle;
                   className={'packing-cell' + (piece ? ' is-packed' : '') + (hover ? validPreview ? ' is-valid' : ' is-invalid' : '')}
                   style={{ '--object-color': piece?.color ?? 'transparent' } as CSSProperties}
                   aria-label={'Fila ' + (y + 1) + ', columna ' + (x + 1) + (piece && !selected ? ', sacar ' + piece.label : ', colocar objeto')}
+                  onPointerDown={(event) => {
+                    if (event.button !== 0 || !piece || selected) return;
+                    event.currentTarget.setPointerCapture?.(event.pointerId);
+                    dragRef.current = { id: piece.id, pointerId: event.pointerId, startX: event.clientX, startY: event.clientY, x: event.clientX, y: event.clientY, moved: false };
+                  }}
                   onPointerEnter={() => { if (!dragRef.current && selected) setPreview({ id: selected, x, y, rotation: rotations[selected] ?? 0 }); }}
                   onPointerLeave={() => { if (!dragRef.current) setPreview(null); }}
                   onClick={() => {
@@ -201,7 +207,7 @@ export function PackingPuzzleView({ puzzle, onSolved }: { puzzle: PackingPuzzle;
         </div>
         <div className="packing-controls">
           <p className="packing-selection">{activePiece ? activePiece.label : full ? 'Todo listo para el viaje' : '¿Por dónde empezamos?'}</p>
-          <p className="puzzle-help">Arrastra un objeto o selecciónalo y toca su casilla inicial. Toca un objeto guardado para sacarlo.</p>
+          <p className="puzzle-help">Arrastra los objetos, también los que ya están en la maleta, o selecciona uno y toca su casilla inicial. Toca un objeto guardado para sacarlo.</p>
           <button type="button" className="btn" disabled={!selected} onClick={() => {
             if (!selected) return;
             setRotations({ ...rotations, [selected]: ((rotations[selected] ?? 0) + 1) % 4 });
