@@ -5,9 +5,9 @@ import {
 } from '../../lib/lateThree';
 
 const vessels = [
-  { name: 'Jarra', outline: 'M26 31h70v116H26Z', top: 31, bottom: 147 },
-  { name: 'Vaso grande', outline: 'M30 55h64v92H30Z', top: 55, bottom: 147 },
-  { name: 'Vaso pequeño', outline: 'M37 82h50v65H37Z', top: 82, bottom: 147 },
+  { name: 'Jarra', outline: 'M32 27h60v120H32Z', top: 27, bottom: 147 },
+  { name: 'Vaso grande', outline: 'M32 72h60v75H32Z', top: 72, bottom: 147 },
+  { name: 'Vaso pequeño', outline: 'M32 102h60v45H32Z', top: 102, bottom: 147 },
 ];
 
 export function PistachioPuzzleView({ onSolved }: { onSolved: () => void }) {
@@ -55,7 +55,7 @@ export function PistachioPuzzleView({ onSolved }: { onSolved: () => void }) {
               aria-pressed={source === index} aria-label={name + ', capacidad ' + capacity + ', ' + status} disabled={won} onClick={() => select(index)}>
               <svg viewBox="0 0 132 161" aria-hidden="true">
                 <defs><clipPath id={clip}><path d={outline} /></clipPath></defs>
-                {index === 0 && <path d="M94 48h15q13 0 12 15l-2 22q-1 16-28 16" fill="none" stroke="#718e80" strokeWidth="7" />}
+                {index === 0 && <path d="M92 48h15q13 0 12 15l-2 22q-1 16-25 16" fill="none" stroke="#718e80" strokeWidth="7" />}
                 <path d={outline} fill="#e5efe2" />
                 <g clipPath={'url(#' + clip + ')'}>
                   <rect className="pistachio-liquid" x="24" y={fluid} width="78" height={bottom - top} fill="#a1bd67" />
