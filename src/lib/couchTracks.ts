@@ -13,7 +13,7 @@ export type CouchTracksState = {
 };
 
 export const COUCH_TRACKS_START: CouchTracksState = {
-  level: 0, load: 0, sidings: [[3, 2, 1, 4], [], [], []],
+  level: 0, load: 0, sidings: [[3, 2, -1, -4], [], [], []],
 };
 export const COUCH_ASSEMBLY = [-1, 2, 3, -4] as const;
 export const COUCH_ASSEMBLY_SIDING = 3;

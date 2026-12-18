@@ -111,9 +111,6 @@ export function CouchTracksPuzzleView({ onSolved }: { onSolved: () => void }) {
             <p className="couch-tracks-status" role="status">
               {COUCH_LEVELS[state.level]} · {state.load ? 'Módulo ' + Math.abs(state.load) + ' en la plataforma' : 'Plataforma vacía'}
             </p>
-            <button type="button" className="btn couch-pivot-action" disabled={!couchModuleCanPivot(state.load)} onClick={() => move({ kind: 'pivot' })}>
-              ↻ Pivotar
-            </button>
           </div>
         </div>
       )}
@@ -129,7 +126,7 @@ export function CouchTracksPuzzleView({ onSolved }: { onSolved: () => void }) {
           <ul>
             <li>La plataforma lleva un módulo. Pulsa una planta para moverla y las flechas para cargar o descargar.</li>
             <li>Solo sale el módulo que toca la plataforma. Usa el rellano para aparcar los demás.</li>
-            <li>Los brazos del sofá deben quedar hacia fuera. Puedes pivotarlos en la plataforma.</li>
+            <li>Coloca los módulos en el orden indicado para montar el sofá.</li>
           </ul>
         </>}
         <p className="late-puzzle-meter"><strong>{history.length - 1}</strong> movimientos</p>

@@ -7,6 +7,8 @@ import agesAlbum from '../assets/illustrations/album-nala-lily.jpg';
 import pinkCase from '../assets/illustrations/funda-rosa.jpg';
 import { venicePuzzle } from './venice';
 import { christmasTreePuzzle } from './christmasTree';
+import londonGift from '../assets/illustrations/premio-londres.avif';
+import pinkJewelryBox from '../assets/illustrations/joyero-rosa.avif';
 
 // Primera versión. Cambia aquí las preguntas, fotos y respuestas de los días 10–24.
 export const laterDays: CalendarDay[] = [
@@ -146,8 +148,13 @@ export const laterDays: CalendarDay[] = [
   {
     number: 18, title: 'Aquí cabe todo', allowReveal: false, ornament: 'gift',
     instructions: 'Nos vamos de viaje y falta cerrar la maleta. Encaja todos los objetos sin que se solapen ni sobresalgan. Puedes girarlos.',
+    reward: {
+      title: 'Para nuestro viaje a Londres',
+      description: 'Un regalo para llevar en nuestro viaje a Londres.',
+      image: londonGift,
+    },
     puzzle: {
-      type: 'packing', columns: 6, rows: 5,
+      type: 'packing', columns: 6, rows: 6,
       pieces: [
         { id: 'neceser', label: 'Neceser', icon: '🧴', color: '#dfc0ab', cells: [[2, 0], [0, 1], [1, 1], [2, 1], [3, 1]] },
         { id: 'camara', label: 'Cámara', icon: '📷', color: '#b0c7ba', cells: [[0, 0], [1, 0], [0, 1], [1, 1]] },
@@ -156,32 +163,68 @@ export const laterDays: CalendarDay[] = [
         { id: 'cargador', label: 'Cargador', icon: '🔌', color: '#b9bed8', cells: [[0, 0], [1, 0], [1, 1]] },
         { id: 'toalla', label: 'Toalla', icon: '🧣', color: '#b0cbd7', cells: [[0, 0], [1, 0], [0, 1], [1, 1], [0, 2], [1, 2]] },
         { id: 'zapatos', label: 'Zapatillas', icon: '👟', color: '#d8bd9c', cells: [[0, 0], [1, 0], [0, 1], [1, 1]] },
+        { id: 'pasaporte', label: 'Pasaporte', icon: '📕', color: '#a94e5f', cells: [[0, 0], [1, 0], [2, 0]] },
+        { id: 'paraguas', label: 'Paraguas plegable', icon: '☂️', color: '#94abc4', cells: [[0, 0], [1, 0], [2, 0]] },
       ],
     },
   },
   {
     number: 19, title: 'Los paraguas de MacLaren’s', allowReveal: false, ornament: 'candle',
+    reward: {
+      title: 'Una carta para ti',
+      description: 'Un sobre para Paulikuskis.',
+      letter: {
+        greeting: 'Hola, Paulikuskis:',
+        paragraphs: [
+          'Siempre que veía Cómo conocí a vuestra madre pensaba que yo quería algo igual que Ted, o Lily y Marshall: encontrar a alguien y saber que era ella para siempre, por mucho que costara.',
+          'Y aunque el camino no ha sido fácil y quizás no ha sido de serie, o quizás no hayamos coincidido de pequeños cuando yo fui a ver un ballet y estabas tú bailando, o yo estaba en Calafell jugando al vóley y tú estabas con tus amigas en la otra esquina de la playa, me gusta nuestra historia igual y es mi favorita de todas.',
+          'Y sé que se la contaremos al Luki, la Olivia y al negro que adoptemos para poder hacer mi proyecto Michael Jordan, y les encantará a los tres. Pensarán que soy un gilipollas si la cuentas tú, pero ya iremos puliendo los detalles :).',
+          'Y nada, que tengo muchas ganas de eso y de todo lo que venga contigo. Quiero verte viejita y estar contigo en el porche criticando al Nick porque está calvo y panzón, al Pere porque se ha divorciado por cuarta vez y al Óscar porque pega a sus hijos porque son gays.',
+        ],
+        signature: 'Te quiero mucho, Paulikuskis.',
+      },
+    },
     instructions: 'Cuatro personas dejaron sus paraguas en el guardarropa y el camarero los desordenó. Colócalos según las pistas para descubrir dónde va el amarillo y qué recuerdo esconde.',
     puzzle: { type: 'umbrellas' },
     photo: photos.flores,
   },
   {
     number: 20, title: 'Dos batidos de pistacho', allowReveal: false, ornament: 'bell',
+    reward: {
+      title: 'Un batido de pistacho',
+      description: 'Un batido de pistacho para ti, Paulikuskis.',
+      icon: '🥤',
+    },
     instructions: 'Solo queda una jarra de batido de pistacho. Reparte el contenido a partes iguales entre la jarra y el vaso grande sin tirar nada.',
     puzzle: { type: 'pistachio' },
   },
   {
     number: 21, title: 'El cine de dos entradas', allowReveal: false, ornament: 'bauble',
+    reward: {
+      title: 'Entradas para el cine',
+      description: 'Entradas para ir juntos al cine a ver la película que tú quieras.',
+      icon: '🎟️',
+    },
     instructions: 'Nos han dado dos entradas con el número borrado. Examina la sala y encuentra las únicas dos butacas que encajan con lo que recordamos.',
     puzzle: { type: 'cinema-seats' },
   },
   {
     number: 22, title: 'La caja fuerte de la Dolores', allowReveal: false, ornament: 'heart',
+    reward: {
+      title: 'Un joyero rosa',
+      description: 'Un joyero rosa para ti, Paulikuskis.',
+      image: pinkJewelryBox,
+    },
     instructions: 'Tenemos que encontrar el reloj de oro de mi abuela para venderlo y poder pagar nuestra casa nueva. Lo guardó en esta caja fuerte y nos dejó una nota con tres pistas. ¿Podrás averiguar la combinación?',
     puzzle: { type: 'grandma-safe' },
   },
   {
     number: 23, title: '¡PIVOT!', allowReveal: false, ornament: 'star',
+    reward: {
+      title: 'Regalo sorpresa',
+      description: 'Una sorpresa para ti, Paulikuskis.',
+      icon: '🎁',
+    },
     instructions: 'Como Ross y Rachel en Friends, tenemos que mover el sofá hasta el salón. Esta vez ha llegado en cuatro piezas desordenadas: usa la plataforma y los apartaderos para colocarlas en su sitio. ¡PIVOT!',
     puzzle: { type: 'couch-stairs' },
   },

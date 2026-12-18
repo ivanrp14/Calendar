@@ -67,6 +67,19 @@ function Shape({ cells, id, rotation = 0 }: { cells: PackingCell[]; id: string; 
             <path d="M26 91 H143 M154 154 H271" stroke="#b98371" strokeWidth="7" />
             <path d="M57 57 L84 64 M54 68 L81 75 M185 120 L212 127 M182 131 L209 138" stroke="#b98371" strokeWidth="4" strokeLinecap="round" />
           </>}
+          {id === 'pasaporte' && <>
+            <rect x="12" y="14" width="276" height="172" rx="12" fill="#8b394d" stroke="#592e3a" strokeWidth="6" />
+            <rect x="22" y="24" width="256" height="152" rx="5" fill="none" stroke="#e9c78e" strokeWidth="3" />
+            <circle cx="150" cy="99" r="37" fill="none" stroke="#e9c78e" strokeWidth="4" />
+            <path d="M113 99h74M150 62v74M128 69q-24 30 0 60M172 69q24 30 0 60" fill="none" stroke="#e9c78e" strokeWidth="3" />
+            <text x="150" y="51" textAnchor="middle" fill="#f2d5a5" fontSize="16" fontWeight="bold">PASAPORTE</text>
+          </>}
+          {id === 'paraguas' && <>
+            <path d="M18 77 Q18 57 42 57 H224 Q248 57 248 77 V123 Q248 143 224 143 H42 Q18 143 18 123Z" fill="#6d8da9" stroke="#405c73" strokeWidth="6" />
+            <path d="M35 69h187M35 131h187" stroke="#b6cddb" strokeWidth="5" />
+            <path d="M248 100h20q20 0 20 18t-18 18" fill="none" stroke="#795945" strokeWidth="12" strokeLinecap="round" />
+            <path d="M130 57v86" stroke="#d9e3e5" strokeWidth="5" />
+          </>}
         </svg>
       </g>
     </svg>

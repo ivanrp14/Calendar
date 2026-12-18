@@ -5,9 +5,9 @@ import {
 } from '../../lib/lateThree';
 
 const vessels = [
-  { name: 'Jarra', outline: 'M26 31h70l-8 116H36Z', top: 32, bottom: 147 },
-  { name: 'Vaso grande', outline: 'M30 55h64l-8 92H38Z', top: 55, bottom: 147 },
-  { name: 'Vaso pequeño', outline: 'M37 82h50l-7 65H44Z', top: 82, bottom: 147 },
+  { name: 'Jarra', outline: 'M26 31h70v116H26Z', top: 31, bottom: 147 },
+  { name: 'Vaso grande', outline: 'M30 55h64v92H30Z', top: 55, bottom: 147 },
+  { name: 'Vaso pequeño', outline: 'M37 82h50v65H37Z', top: 82, bottom: 147 },
 ];
 
 export function PistachioPuzzleView({ onSolved }: { onSolved: () => void }) {
@@ -59,7 +59,7 @@ export function PistachioPuzzleView({ onSolved }: { onSolved: () => void }) {
                 <path d={outline} fill="#e5efe2" />
                 <g clipPath={'url(#' + clip + ')'}>
                   <rect className="pistachio-liquid" x="24" y={fluid} width="78" height={bottom - top} fill="#a1bd67" />
-                  <path d="M42 39l8 98m10-94 3 75" stroke="#fffde7" strokeWidth="3" strokeLinecap="round" opacity=".65" />
+                  <path d="M43 39v98m17-94v75" stroke="#fffde7" strokeWidth="3" strokeLinecap="round" opacity=".65" />
                 </g>
                 <path d={outline} fill="none" stroke="#617e73" strokeWidth="3.5" strokeLinejoin="round" />
               </svg>

@@ -71,13 +71,14 @@ describe('juegos de los últimos días', () => {
       { id: 'cepillo', x: 5, y: 0, rotation: 0 }, { id: 'toalla', x: 0, y: 2, rotation: 0 },
       { id: 'zapatos', x: 2, y: 2, rotation: 0 }, { id: 'cargador', x: 4, y: 2, rotation: 0 },
       { id: 'neceser', x: 2, y: 3, rotation: 0 },
+      { id: 'pasaporte', x: 0, y: 5, rotation: 0 }, { id: 'paraguas', x: 3, y: 5, rotation: 0 },
     ];
     const packed: PackedPiece[] = [];
     for (const placement of solution) {
       expect(canPack(puzzle, packed, placement)).toBe(true);
       packed.push(placement);
     }
-    expect(new Set(packed.flatMap((entry) => occupiedPacking(puzzle, entry).map(String))).size).toBe(30);
+    expect(new Set(packed.flatMap((entry) => occupiedPacking(puzzle, entry).map(String))).size).toBe(36);
     expect(canPack(puzzle, [solution[0]!], { id: 'camara', x: 1, y: 0, rotation: 0 })).toBe(false);
     expect(canPack(puzzle, [], { id: 'ropa', x: 5, y: 0, rotation: 0 })).toBe(false);
     expect(new Set(rotatePacking(puzzle.pieces[0]!.cells, 4).map(String))).toEqual(new Set(puzzle.pieces[0]!.cells.map(String)));
@@ -95,7 +96,7 @@ describe('juegos de los últimos días', () => {
       await user.click(screen.getByRole('button', { name: 'Fila ' + (placement.y + 1) + ', columna ' + (placement.x + 1) + ', colocar objeto' }));
     }
     expect(solved).not.toHaveBeenCalled();
-    expect(screen.getByText('Objetos en la maleta 7 de 7')).toBeTruthy();
+    expect(screen.getByText('Objetos en la maleta 9 de 9')).toBeTruthy();
     await user.click(screen.getByRole('button', { name: 'Cerrar la maleta y salir de viaje' }));
     expect(solved).toHaveBeenCalledOnce();
   });
